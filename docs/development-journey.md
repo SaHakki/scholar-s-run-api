@@ -16,7 +16,17 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - What I would explain to a classmate: Authentication and authorization are different. Authentication establishes who the user is, while authorization determines what that user is allowed to do. JWTs allow the API to identify authenticated users across requests, while role-based access control prevents users from accessing endpoints they are not authorized to use.
 
 ## M2 · The question bank
+## M2 · The question bank
 
+- Dates worked: Dec 1, 2026 · Time spent: 4 hours
+- Goal: To expand the API with question bank functionality so hosts can manage questions efficiently, retrieve questions with pagination and filtering, and upload question pictures.
+- What I built: Added a picture column to the questions table through a database migration. Implemented paginated question listing with sorting, searching, and location filtering. Added bulk question creation using database transactions so that a batch is created completely or not at all. Implemented host-only question management with session ownership checks and restrictions that prevent editing questions after a session starts. Enforced the Social Hall's 10-question limit. Added question picture uploads supporting PNG and JPEG files up to 1 MB, with server-generated filenames and static file serving. Added support for retrieving a session together with its questions using `?include=questions`.
+- Evidence: [PR #5 — Question bank and picture uploads](https://github.com/SaHakki/scholar-s-run-api/pull/5) · `9be006b` (question bank implementation) · `542e190` (M2 merge into main)
+- Problem I hit: The picture upload requests initially failed in the Postman Collection Runner because the selected files were not being included consistently. I also encountered a question-not-found error caused by a stale question ID variable and a session-not-editable error when testing against a session that was already active.
+- How I solved it: I checked the multipart form-data field and file selection, corrected the request sequence, and ensured the collection used the correct question ID. I created a fresh waiting session for the valid upload test and kept the edit restriction test for an active session. I then reran the M2 folder successfully with 30 tests passing and zero failures. The complete collection later passed 122 tests with zero failures.
+- Decision I made and why: I kept the existing multiple-choice question structure with four choice columns and a single `correct_choice` field instead of introducing a separate choices table. I also kept question management restricted to the host who owns the session and enforced the Social Hall's 10-question limit to preserve the game's design.
+- Changes to my design set: Added a nullable picture field to questions and defined the question bank's pagination, filtering, bulk creation, and picture upload behavior. Added the Social Hall question limit to the game rules.
+- What I would explain to a classmate: Database transactions help preserve data consistency. When creating multiple questions in one batch, a transaction ensures that either all questions are saved or none are saved if an error occurs. Pagination also makes large lists easier to retrieve without sending every record in one response.
 ## M3 · Gameplay
 
 ## M4 · Automated tests and server preparation
