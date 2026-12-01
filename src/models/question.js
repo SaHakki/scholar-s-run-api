@@ -11,6 +11,7 @@ module.exports = (sequelize, DataTypes) =>
       choice_c: { type: DataTypes.TEXT, allowNull: false },
       choice_d: { type: DataTypes.TEXT, allowNull: false },
       correct_choice: { type: DataTypes.CHAR(1), allowNull: false },
+      picture: { type: DataTypes.STRING(255), allowNull: true },
     },
     { tableName: 'questions', timestamps: false }
   );

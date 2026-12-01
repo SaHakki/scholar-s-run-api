@@ -1,5 +1,6 @@
 const { matchedData } = require('express-validator');
 const sessionService = require('../services/session.service');
+const { toJson: questionToJson } = require('../utils/question-json');
 
 // The code is what players type. The numeric id and the host's id stay inside.
 function toJson(session) {
@@ -20,6 +21,14 @@ async function create(req, res) {
 
 async function get(req, res) {
   const { code } = matchedData(req, { locations: ['params'] });
+  const { include } = matchedData(req, { locations: ['query'] });
+
+  if (include === 'questions') {
+    const { session, questions } = await sessionService.getWithQuestions(code, req.user);
+    res.status(200).json({ ...toJson(session), questions: questions.map(questionToJson) });
+    return;
+  }
+
   const session = await sessionService.get(code);
   res.status(200).json(toJson(session));
 }
