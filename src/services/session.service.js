@@ -1,5 +1,6 @@
 const sessionRepository = require('../repositories/session.repository');
 const playerRepository = require('../repositories/player.repository');
+const questionRepository = require('../repositories/question.repository');
 const { notFound, forbidden, conflict } = require('../errors/app-error');
 const { constraintOf } = require('../errors/db-errors');
 const gameInfo = require('../config/game-info');
@@ -27,6 +28,7 @@ async function findOrFail(code) {
 // The server makes the code. A random code can already be in use: the UNIQUE
 // constraint on join_code tells us, and we try again.
 async function create(user) {
+  // Preserve the one-active-session-per-host rule.
   const activeSession = await sessionRepository.findActiveByHost(user.user_id);
 
   if (activeSession) {
@@ -52,6 +54,17 @@ async function create(user) {
 
 function get(code) {
   return findOrFail(code);
+}
+
+// GET /sessions/{code}?include=questions. The questions carry the correct answers,
+// so only the host who owns the game may ask for them.
+async function getWithQuestions(code, user) {
+  const session = await findOrFail(code);
+  if (user.role !== 'HOST' || session.host_id !== user.user_id) {
+    throw forbidden('Only the host of this game may include its questions.');
+  }
+  const questions = await questionRepository.findAllBySession(session.session_id);
+  return { session, questions };
 }
 
 async function changeStatus(code, status, user) {
@@ -84,4 +97,4 @@ async function changeStatus(code, status, user) {
   return sessionRepository.update(session, changes);
 }
 
-module.exports = { findOrFail, create, get, changeStatus };
+module.exports = { findOrFail, create, get, getWithQuestions, changeStatus };

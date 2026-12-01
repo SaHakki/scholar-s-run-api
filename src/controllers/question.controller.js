@@ -1,25 +1,14 @@
 const { matchedData } = require('express-validator');
 const questionService = require('../services/question.service');
-
-// What a HOST may see of a question. (Players must never get correct_choice.)
-function toJson(question) {
-  return {
-    id: question.question_id,
-    session_id: question.session_id,
-    location_id: question.location_id,
-    question_text: question.question_text,
-    choice_a: question.choice_a,
-    choice_b: question.choice_b,
-    choice_c: question.choice_c,
-    choice_d: question.choice_d,
-    correct_choice: question.correct_choice,
-  };
-}
+const { toJson } = require('../utils/question-json');
+const { envelope } = require('../utils/paginate');
+const { removeUploaded } = require('../utils/files');
 
 async function list(req, res) {
   const { code } = matchedData(req, { locations: ['params'] });
-  const questions = await questionService.list(code, req.user);
-  res.status(200).json(questions.map(toJson));
+  const query = matchedData(req, { locations: ['query'] });
+  const { rows, count } = await questionService.list(code, req.user, query);
+  res.status(200).json(envelope(rows.map(toJson), count, query));
 }
 
 async function get(req, res) {
@@ -35,6 +24,13 @@ async function create(req, res) {
   res.status(201).json(toJson(question));
 }
 
+async function bulk(req, res) {
+  const { code } = matchedData(req, { locations: ['params'] });
+  const { questions } = matchedData(req, { locations: ['body'] });
+  const created = await questionService.createMany(code, questions, req.user);
+  res.status(201).json({ data: created.map(toJson) });
+}
+
 async function update(req, res) {
   const { code, questionId } = matchedData(req, { locations: ['params'] });
   const changes = matchedData(req, { locations: ['body'] });
@@ -48,4 +44,27 @@ async function remove(req, res) {
   res.status(204).end();
 }
 
-module.exports = { list, get, create, update, remove };
+
+async function uploadPicture(req, res) {
+  const { code, questionId } = matchedData(req, { locations: ['params'] });
+
+  try {
+    const question = await questionService.setPicture(
+      code,
+      questionId,
+      req.file,
+      req.user
+    );
+
+    res.status(200).json(toJson(question));
+  } catch (error) {
+    // The file is already on disk when a rule refuses the request: do not keep it.
+    if (req.file) {
+      await removeUploaded(`/uploads/pictures/${req.file.filename}`);
+    }
+
+    throw error;
+  }
+}
+
+module.exports = { list, get, create, bulk, update, remove, uploadPicture };

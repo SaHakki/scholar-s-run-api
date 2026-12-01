@@ -1,10 +1,17 @@
-const { body, param } = require('express-validator');
+const { body, param, query } = require('express-validator');
 
 // Hub Contract rule 5: a join code is six digits and does not start with 0.
 const codeParam = param('code')
   .matches(/^[1-9][0-9]{5}$/).withMessage('the join code must be six digits');
 
+// Reading one game, optionally with its questions: GET /sessions/123456?include=questions
+const getRules = [
+  codeParam,
+  query('include').optional().isIn(['questions']).withMessage('include must be: questions'),
+];
+
 // Only the values a client may ASK for. The service decides if the change is allowed.
+// Only the host may start a game. The server alone moves a game to FINISHED, when the timer expires.
 const statusRules = [
   codeParam,
   body('status')
@@ -14,7 +21,8 @@ const statusRules = [
     .bail()
     .trim()
     .toUpperCase()
-    .isIn(['ACTIVE', 'FINISHED']).withMessage('status must be ACTIVE or FINISHED'),
+    .isIn(['ACTIVE', 'FINISHED'])
+    .withMessage('status must be ACTIVE or FINISHED'),
 ];
 
 const joinRules = [                      // nickname VARCHAR(50) NOT NULL
@@ -28,4 +36,4 @@ const joinRules = [                      // nickname VARCHAR(50) NOT NULL
     .isLength({ min: 2, max: 50 }).withMessage('nickname must be 2 to 50 characters long'),
 ];
 
-module.exports = { codeParam, statusRules, joinRules };
+module.exports = { codeParam, getRules, statusRules, joinRules };
