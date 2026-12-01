@@ -5,8 +5,13 @@ const env = require('./config/env');
 const routes = require('./routes');
 const notFound = require('./middlewares/not-found');
 const errorHandler = require('./middlewares/error-handler');
+const cors = require('cors');
 
 const app = express();
+
+app.use(cors({
+  origin: env.corsOrigins,
+}));
 
 // Middleware runs in this order for every request.
 if (env.nodeEnv !== 'test') app.use(morgan('dev'));   // 1. one log line per request

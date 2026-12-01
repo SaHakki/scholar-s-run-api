@@ -1,1130 +1,2766 @@
 {
   "info": {
-    "_postman_id": "7a3606be-54b2-4189-9109-cdb376cd0d89",
-    "name": "Scholar's Run Week 11",
+    "_postman_id": "015b1665-9323-4f68-8804-16cf45527c80",
+    "name": "Scholar's Run Copy",
     "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "58965368",
-    "_collection_link": "https://go.postman.co/collection/58965368-7a3606be-54b2-4189-9109-cdb376cd0d89?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/58965368-015b1665-9323-4f68-8804-16cf45527c80?source=collection_link"
   },
   "item": [
     {
-      "name": "SUCCESS - Create question",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"location_id\": 6,\r\n  \"question_text\": \"Which component executes program instructions?\",\r\n  \"choice_a\": \"Monitor\",\r\n  \"choice_b\": \"CPU\",\r\n  \"choice_c\": \"Keyboard\",\r\n  \"choice_d\": \"Printer\",\r\n  \"correct_choice\": \"B\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:3001/api/v1/sessions/472916/questions",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3001",
-          "path": [
-            "api",
-            "v1",
-            "sessions",
-            "472916",
-            "questions"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "SUCCESS - List questions",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:3001/api/v1/sessions/472916/questions",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3001",
-          "path": [
-            "api",
-            "v1",
-            "sessions",
-            "472916",
-            "questions"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "SUCCESS - Get one question",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:3001/api/v1/sessions/472916/questions/10",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3001",
-          "path": [
-            "api",
-            "v1",
-            "sessions",
-            "472916",
-            "questions",
-            "10"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "SUCCESS - Update question",
-      "request": {
-        "method": "PUT",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"location_id\": 6,\r\n  \"question_text\": \"Which computer component is responsible for executing instructions?\",\r\n  \"choice_a\": \"Monitor\",\r\n  \"choice_b\": \"CPU\",\r\n  \"choice_c\": \"Keyboard\",\r\n  \"choice_d\": \"Printer\",\r\n  \"correct_choice\": \"B\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:3001/api/v1/sessions/472916/questions/11",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3001",
-          "path": [
-            "api",
-            "v1",
-            "sessions",
-            "472916",
-            "questions",
-            "11"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "SUCCESS - Delete question",
-      "request": {
-        "method": "DELETE",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:3001/api/v1/sessions/472916/questions/11",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3001",
-          "path": [
-            "api",
-            "v1",
-            "sessions",
-            "472916",
-            "questions",
-            "11"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - POST question with bad field",
-      "event": [
+      "name": "W12 - Log in (run this folder first)",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"location_id\": 6,\r\n  \"question_text\": \"CPU\",\r\n  \"choice_a\": \"Monitor\",\r\n  \"choice_b\": \"CPU\",\r\n  \"choice_c\": \"Keyboard\",\r\n  \"choice_d\": \"Printer\",\r\n  \"correct_choice\": \"B\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "name": "W12 - Login User (HOST)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HOST login successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"hostToken\",",
+                  "    pm.response.json().token",
+                  ");"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Fresh, unique accounts for every run, so the collection can run again without db:reset.",
+                  "const tag = Math.floor(1000 + Math.random() * 9000);",
+                  "pm.collectionVariables.set(\"newSchoolId\", `2098-${tag}`);",
+                  "pm.collectionVariables.set(\"newEmail\", `player${tag}@example.test`);",
+                  "pm.collectionVariables.set(\"newSchoolId2\", `2097-${tag}`);",
+                  "pm.collectionVariables.set(\"newEmail2\", `second${tag}@example.test`);"
+                ]
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:3001/api/v1/sessions/472916/questions",
-          "protocol": "http",
-          "host": [
-            "localhost"
           ],
-          "port": "3001",
-          "path": [
-            "api",
-            "v1",
-            "sessions",
-            "472916",
-            "questions"
-          ]
-        },
-        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - POST question with broken JSON",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"location_id\": 6,\r\n  \"question_text\": \"Which component executes instructions?\",\r\n  \"choice_a\": \"Monitor\",\r\n  \"choice_b\": \"CPU\",\r\n  \"choice_c\": \"Keyboard\",\r\n  \"choice_d\": \"Printer\",\r\n  \"correct_choice\": \"B\",",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"school_id\": \"2099-1001\",\r\n  \"password\": \"Scholar-Demo-2026\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "http://localhost:3001/api/v1/sessions/472916/questions",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3001",
-          "path": [
-            "api",
-            "v1",
-            "sessions",
-            "472916",
-            "questions"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - GET questions without auth",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:3001/api/v1/sessions/472916/questions",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3001",
-          "path": [
-            "api",
-            "v1",
-            "sessions",
-            "472916",
-            "questions"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - GET questions as player",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1002"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:3001/api/v1/sessions/472916/questions",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3001",
-          "path": [
-            "api",
-            "v1",
-            "sessions",
-            "472916",
-            "questions"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - GET questions as other host",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1006"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:3001/api/v1/sessions/472916/questions",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3001",
-          "path": [
-            "api",
-            "v1",
-            "sessions",
-            "472916",
-            "questions"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - GET questions with nonexistent game",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:3001/api/v1/sessions/999999/questions",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3001",
-          "path": [
-            "api",
-            "v1",
-            "sessions",
-            "999999",
-            "questions"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - POST question with nonexistent location",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"location_id\": 9999,\r\n  \"question_text\": \"Which component executes program instructions?\",\r\n  \"choice_a\": \"Monitor\",\r\n  \"choice_b\": \"CPU\",\r\n  \"choice_c\": \"Keyboard\",\r\n  \"choice_d\": \"Printer\",\r\n  \"correct_choice\": \"B\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "W12 - Login User (PLAYER)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PLAYER login successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"playerToken\",",
+                  "    pm.response.json().token",
+                  ");"
+                ]
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:3001/api/v1/sessions/472916/questions",
-          "protocol": "http",
-          "host": [
-            "localhost"
           ],
-          "port": "3001",
-          "path": [
-            "api",
-            "v1",
-            "sessions",
-            "472916",
-            "questions"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - POST question to finished game",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"location_id\": 6,\r\n  \"question_text\": \"Which component executes program instructions?\",\r\n  \"choice_a\": \"Monitor\",\r\n  \"choice_b\": \"CPU\",\r\n  \"choice_c\": \"Keyboard\",\r\n  \"choice_d\": \"Printer\",\r\n  \"correct_choice\": \"B\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"school_id\": \"2099-1002\",\r\n  \"password\": \"Scholar-Demo-2026\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "http://localhost:3001/api/v1/sessions/583104/questions",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3001",
-          "path": [
-            "api",
-            "v1",
-            "sessions",
-            "583104",
-            "questions"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST - Create session",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/sessions",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST - Join session as first player",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"nickname\": \"Pao\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "W12 - Login User (ADMIN)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ADMIN login successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"adminToken\",",
+                  "    pm.response.json().token",
+                  ");",
+                  "pm.collectionVariables.set(\"adminId\", pm.response.json().user.user_id);"
+                ]
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/772008/players",
-          "host": [
-            "{{baseUrl}}"
           ],
-          "path": [
-            "sessions",
-            "772008",
-            "players"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST - Rejoin session as same player",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1002"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"nickname\": \"Pao\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"school_id\": \"2099-1000\",\r\n    \"password\": \"Scholar-Demo-2026\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/668918/players",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions",
-            "668918",
-            "players"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - Start session with insufficient players",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"status\": \"ACTIVE\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "W12 - Login User (Other HOST)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Other HOST login successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"otherHostToken\",",
+                  "    pm.response.json().token",
+                  ");"
+                ]
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/668918",
-          "host": [
-            "{{baseUrl}}"
           ],
-          "path": [
-            "sessions",
-            "668918"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - Join session with duplicate nickname",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1003"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"nickname\": \"Pao\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"school_id\": \"2099-1006\",\r\n  \"password\": \"Scholar-Demo-2026\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/668918/players",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions",
-            "668918",
-            "players"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST - Join session as second player",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1003"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"nickname\": \"Dale\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "W12 - Login User (Week 11 Player 1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Week 11 Player 1 login successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"week11Player1Token\",",
+                  "    pm.response.json().token",
+                  ");"
+                ]
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/668918/players",
-          "host": [
-            "{{baseUrl}}"
           ],
-          "path": [
-            "sessions",
-            "668918",
-            "players"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "PATCH - Start session with sufficient players",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"status\": \"ACTIVE\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"school_id\": \"2099-1002\",\r\n  \"password\": \"Scholar-Demo-2026\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/668918",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions",
-            "668918"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - Join active session as new player",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1004"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"nickname\": \"Mika\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "W12 - Login User (Week 11 Player 2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Week 11 Player 2 login successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"week11Player2Token\",",
+                  "    pm.response.json().token",
+                  ");"
+                ]
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/668918/players",
-          "host": [
-            "{{baseUrl}}"
           ],
-          "path": [
-            "sessions",
-            "668918",
-            "players"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST - Rejoin active session as existing player",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1002"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"nickname\": \"Pao\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"school_id\": \"2099-1003\",\r\n  \"password\": \"Scholar-Demo-2026\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/668918/players",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions",
-            "668918",
-            "players"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "PATCH - Finish active session",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"status\": \"FINISHED\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "W12 - Login User (Week 11 Player 3)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Week 11 Player 3 login successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"week11Player3Token\",",
+                  "    pm.response.json().token",
+                  ");"
+                ]
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/668918",
-          "host": [
-            "{{baseUrl}}"
           ],
-          "path": [
-            "sessions",
-            "668918"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - Reactivate finished session",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"status\": \"ACTIVE\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"school_id\": \"2099-1004\",\r\n  \"password\": \"Scholar-Demo-2026\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/668918",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions",
-            "668918"
-          ]
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "FAIL - Get session with invalid code",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/sessions/12345",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions",
-            "12345"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - Join session with invalid nickname",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1004"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"nickname\": \"A\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+      "name": "Questions and sessions (Week 11 rules)",
+      "item": [
+        {
+          "name": "SUCCESS - Create question",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Question created successfully\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.collectionVariables.set(\"questionId\", pm.response.json().id);"
+                ]
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/668918/players",
-          "host": [
-            "{{baseUrl}}"
           ],
-          "path": [
-            "sessions",
-            "668918",
-            "players"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - Create session without authentication",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/sessions",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - Player attempts to create session",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1002"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/sessions",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - Second host modifies another host's session",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1006"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"status\": \"ACTIVE\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"location_id\": 6,\r\n  \"question_text\": \"Which component executes program instructions?\",\r\n  \"choice_a\": \"Monitor\",\r\n  \"choice_b\": \"CPU\",\r\n  \"choice_c\": \"Keyboard\",\r\n  \"choice_d\": \"Printer\",\r\n  \"correct_choice\": \"B\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/472916/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "472916",
+                "questions"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/668918",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions",
-            "668918"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - Get session with unknown code",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/sessions/999999",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions",
-            "999999"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - Join session when already in another active game",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/sessions",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST - Join session as first player (active-game setup)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1002"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"nickname\": \"Pao\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "SUCCESS - List questions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Questions retrieved successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/498607/players",
-          "host": [
-            "{{baseUrl}}"
           ],
-          "path": [
-            "sessions",
-            "498607",
-            "players"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST - Join session as second player (active-game setup)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1003"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"nickname\": \"Dale\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/472916/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "472916",
+                "questions"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/498607/players",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions",
-            "498607",
-            "players"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "PATCH - Activate session for one-game-at-a-time test",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"status\": \"ACTIVE\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "SUCCESS - Get one question",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Single question retrieved successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/498607",
-          "host": [
-            "{{baseUrl}}"
           ],
-          "path": [
-            "sessions",
-            "498607"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "POST - Create second waiting session (one-game-at-a-time test)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1001"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/sessions",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "FAIL - Join another session while already in active game",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Demo-User",
-            "value": "2099-1002"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n  \"nickname\": \"Pao\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/472916/questions/{{questionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "472916",
+                "questions",
+                "{{questionId}}"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/143991/players",
-          "host": [
-            "{{baseUrl}}"
+        {
+          "name": "SUCCESS - Update question",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Question updated successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
           ],
-          "path": [
-            "sessions",
-            "143991",
-            "players"
-          ]
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"location_id\": 6,\r\n  \"question_text\": \"Which computer component is responsible for executing instructions?\",\r\n  \"choice_a\": \"Monitor\",\r\n  \"choice_b\": \"CPU\",\r\n  \"choice_c\": \"Keyboard\",\r\n  \"choice_d\": \"Printer\",\r\n  \"correct_choice\": \"B\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/472916/questions/{{questionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "472916",
+                "questions",
+                "{{questionId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SUCCESS - Delete question",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Question deleted successfully\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/472916/questions/{{questionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "472916",
+                "questions",
+                "{{questionId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - POST question with bad field",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid question field is rejected\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"location_id\": 6,\r\n  \"question_text\": \"CPU\",\r\n  \"choice_a\": \"Monitor\",\r\n  \"choice_b\": \"CPU\",\r\n  \"choice_c\": \"Keyboard\",\r\n  \"choice_d\": \"Printer\",\r\n  \"correct_choice\": \"B\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/472916/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "472916",
+                "questions"
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - POST question with broken JSON",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Malformed JSON is rejected\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"location_id\": 6,\r\n  \"question_text\": \"Which component executes instructions?\",\r\n  \"choice_a\": \"Monitor\",\r\n  \"choice_b\": \"CPU\",\r\n  \"choice_c\": \"Keyboard\",\r\n  \"choice_d\": \"Printer\",\r\n  \"correct_choice\": \"B\",",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/472916/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "472916",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - GET questions without auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unauthenticated request is rejected\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/472916/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "472916",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - GET questions as player",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PLAYER cannot access host question management\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{week11Player1Token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/472916/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "472916",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - GET questions as other host",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unauthorized host access is rejected\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherHostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/472916/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "472916",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - GET questions with nonexistent game",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unknown game is rejected\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/999999/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "999999",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - POST question with nonexistent location",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unknown location is rejected\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"location_id\": 9999,\r\n  \"question_text\": \"Which component executes program instructions?\",\r\n  \"choice_a\": \"Monitor\",\r\n  \"choice_b\": \"CPU\",\r\n  \"choice_c\": \"Keyboard\",\r\n  \"choice_d\": \"Printer\",\r\n  \"correct_choice\": \"B\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/472916/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "472916",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - POST question to finished game",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Adding a question to a finished game is rejected\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"location_id\": 6,\r\n  \"question_text\": \"Which component executes program instructions?\",\r\n  \"choice_a\": \"Monitor\",\r\n  \"choice_b\": \"CPU\",\r\n  \"choice_c\": \"Keyboard\",\r\n  \"choice_d\": \"Printer\",\r\n  \"correct_choice\": \"B\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/583104/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "583104",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Create session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Session created successfully\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.collectionVariables.set(\"lobbyCode\", pm.response.json().code);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Join session as first player",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"First player joins session successfully\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{week11Player1Token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nickname\": \"Pao2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{lobbyCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{lobbyCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Rejoin session as same player",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Existing player can rejoin session\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{week11Player1Token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nickname\": \"Pao2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{lobbyCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{lobbyCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - Start session with insufficient players",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Session cannot start with insufficient players\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"status\": \"ACTIVE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{lobbyCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{lobbyCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - Join session with duplicate nickname",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Duplicate nickname is rejected\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{week11Player2Token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nickname\": \"Pao2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{lobbyCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{lobbyCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Join session as second player",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Second player joins session successfully\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{week11Player2Token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nickname\": \"Dale\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{lobbyCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{lobbyCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH - Start session with sufficient players",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Session starts successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"status\": \"ACTIVE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{lobbyCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{lobbyCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - Join active session as new player",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"New player cannot join an active session\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{week11Player3Token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nickname\": \"Mika\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{lobbyCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{lobbyCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Rejoin active session as existing player",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Existing player can rejoin active session\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{week11Player1Token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nickname\": \"Pao\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{lobbyCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{lobbyCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH - Finish active session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Session finishes successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"status\": \"FINISHED\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{lobbyCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{lobbyCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - Reactivate finished session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Finished session cannot be reactivated\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"status\": \"ACTIVE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{lobbyCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{lobbyCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - Get session with invalid code",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid session code is rejected\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/12345",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "12345"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - Join session with invalid nickname",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid nickname is rejected\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{week11Player3Token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nickname\": \"A\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{lobbyCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{lobbyCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - Create session without authentication",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unauthenticated session creation is rejected\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - Player attempts to create session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PLAYER cannot create a session\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{week11Player1Token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - Second host modifies another host's session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Another host cannot modify someone else's session\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherHostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"status\": \"ACTIVE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{lobbyCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{lobbyCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - Get session with unknown code",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unknown session code is rejected\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Create session (one-game-at-a-time test)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Session created successfully\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.collectionVariables.set(\"activeCode\", pm.response.json().code);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Join session as first player (active-game setup)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"First player joins active-game test session\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{week11Player1Token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nickname\": \"Pao\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{activeCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{activeCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Join session as second player (active-game setup)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Second player joins active-game test session\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{week11Player2Token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nickname\": \"Dale\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{activeCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{activeCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH - Activate session for one-game-at-a-time test",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Session activated for active-game test\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"status\": \"ACTIVE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{activeCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{activeCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Create second waiting session (one-game-at-a-time test)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Second waiting session created successfully\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.collectionVariables.set(\"waitingCode\", pm.response.json().code);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherHostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAIL - Join another session while already in active game",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Player cannot join another session while already active\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{week11Player1Token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nickname\": \"Pao\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{waitingCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{waitingCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CLEANUP - Finish the active-game test session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Active-game test session finished\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"FINISHED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{activeCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{activeCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Health answers 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Database is up\", function () {",
+                  "    pm.expect(pm.response.json().database).to.eql(\"up\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Game-Info",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Game info answers 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Game info has a developer\", function () {",
+                  "    pm.expect(pm.response.json().developer).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/game-info",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "game-info"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Results",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Results with the Hub key answers 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Results list is present\", function () {",
+                  "    pm.expect(pm.response.json().results).to.be.an(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hub-Key",
+                "value": "{{hubKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "results"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Results without the Hub key",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Results without the key are refused\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "pm.test(\"Returns HUB_KEY_REQUIRED\", function () {",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"HUB_KEY_REQUIRED\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "results"
+              ]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
+    },
+    {
+      "name": "W12 - Accounts",
+      "item": [
+        {
+          "name": "W12 - Register User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"User registered successfully\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Response does not expose password hash\", function () {",
+                  "    pm.expect(pm.response.json().user).to.not.have.property(\"password_hash\");",
+                  "});",
+                  "pm.collectionVariables.set(\"registeredUserId\", pm.response.json().user.user_id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"school_id\": \"{{newSchoolId}}\",\n  \"full_name\": \"Test Registration\",\n  \"email\": \"{{newEmail}}\",\n  \"password\": \"TestPass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "W12- Get Current User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HOST can get current user\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response identifies the HOST account\", function () {",
+                  "    pm.expect(pm.response.json().user.role).to.eql(\"HOST\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "W12 - Get Current User (PLAYER)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PLAYER can get current user\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response identifies the PLAYER account\", function () {",
+                  "    pm.expect(pm.response.json().user.role).to.eql(\"PLAYER\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "W12 - Login User (Wrong Password)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Wrong password is rejected\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"Returns INVALID_CREDENTIALS\", function () {",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"INVALID_CREDENTIALS\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"school_id\": \"2099-1010\",\r\n  \"password\": \"WrongPassword123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "W12 - Login User (Unknown School ID)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unknown school ID is rejected\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"Returns INVALID_CREDENTIALS\", function () {",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"INVALID_CREDENTIALS\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"school_id\": \"2099-9999\",\r\n    \"password\": \"Jordan123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "W12 - Register Duplicate School ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Duplicate school ID is rejected\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "",
+                  "pm.test(\"Returns SCHOOL_ID_TAKEN\", function () {",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"SCHOOL_ID_TAKEN\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"school_id\": \"{{newSchoolId}}\",\n  \"full_name\": \"Duplicate Student\",\n  \"email\": \"dup.{{newEmail}}\",\n  \"password\": \"Another123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "W12 - Register User (Role Forced to PLAYER)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Registration succeeds\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Requested ADMIN role is ignored\", function () {",
+                  "    pm.expect(pm.response.json().user.role).to.eql(\"PLAYER\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"school_id\": \"{{newSchoolId2}}\",\n  \"full_name\": \"Test Admin\",\n  \"email\": \"{{newEmail2}}\",\n  \"password\": \"TestAdmin123\",\n  \"role\": \"ADMIN\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "W12 - Register User (Weak Password)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Weak password is rejected\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Returns VALIDATION_FAILED\", function () {",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"VALIDATION_FAILED\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"school_id\": \"2099-1012\",\r\n    \"full_name\": \"Weak Password Test\",\r\n    \"email\": \"weak.password@example.com\",\r\n    \"password\": \"weak\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "W12 - Get Current User (No Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request without token is rejected\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"Returns AUTH_REQUIRED\", function () {",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"AUTH_REQUIRED\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "W12 - Get Current User (Invalid Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid token is rejected\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"Returns INVALID_TOKEN\", function () {",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"INVALID_TOKEN\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}tampered"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "W12 - Get Current User (X-Demo-User Only)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Legacy X-Demo-User header is rejected\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"Returns AUTH_REQUIRED\", function () {",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"AUTH_REQUIRED\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Demo-User",
+                "value": "2099-1001"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "W12 - List Users (PLAYER Forbidden)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PLAYER cannot list users\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "pm.test(\"Returns FORBIDDEN\", function () {",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"FORBIDDEN\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "W12 - List Users (ADMIN Success)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ADMIN can list users\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"User responses do not expose password hashes\", function () {",
+                  "    pm.response.json().forEach(function (user) {",
+                  "        pm.expect(user).to.not.have.property(\"password_hash\");",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "W12 - Change User Role (ADMIN Success)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ADMIN can change another user's role\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Updated user has the requested role\", function () {",
+                  "    pm.expect(pm.response.json().user.role).to.eql(\"HOST\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"role\": \"HOST\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/{{registeredUserId}}/role",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "{{registeredUserId}}",
+                "role"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "W12 - Change Own Role (ADMIN Conflict)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ADMIN cannot change their own role\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "",
+                  "pm.test(\"Returns CANNOT_CHANGE_OWN_ROLE\", function () {",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"CANNOT_CHANGE_OWN_ROLE\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"role\": \"PLAYER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/{{adminId}}/role",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "{{adminId}}",
+                "role"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [
     {
       "key": "baseUrl",
+      "value": "http://localhost:3001/api/v1"
+    },
+    {
+      "key": "hubKey",
+      "value": "dev-hub-key"
+    },
+    {
+      "key": "hostToken",
       "value": ""
     },
     {
-      "key": "host",
+      "key": "playerToken",
       "value": ""
     },
     {
-      "key": "otherHost",
+      "key": "adminToken",
       "value": ""
     },
     {
-      "key": "player",
+      "key": "otherHostToken",
+      "value": ""
+    },
+    {
+      "key": "week11Player1Token",
+      "value": ""
+    },
+    {
+      "key": "week11Player2Token",
+      "value": ""
+    },
+    {
+      "key": "week11Player3Token",
+      "value": ""
+    },
+    {
+      "key": "newSchoolId",
+      "value": ""
+    },
+    {
+      "key": "newEmail",
+      "value": ""
+    },
+    {
+      "key": "newSchoolId2",
+      "value": ""
+    },
+    {
+      "key": "newEmail2",
+      "value": ""
+    },
+    {
+      "key": "adminId",
+      "value": ""
+    },
+    {
+      "key": "questionId",
+      "value": ""
+    },
+    {
+      "key": "lobbyCode",
+      "value": ""
+    },
+    {
+      "key": "activeCode",
+      "value": ""
+    },
+    {
+      "key": "waitingCode",
+      "value": ""
+    },
+    {
+      "key": "registeredUserId",
       "value": ""
     }
   ]
