@@ -27,6 +27,15 @@ async function findOrFail(code) {
 // The server makes the code. A random code can already be in use: the UNIQUE
 // constraint on join_code tells us, and we try again.
 async function create(user) {
+  const activeSession = await sessionRepository.findActiveByHost(user.user_id);
+
+  if (activeSession) {
+    throw conflict(
+      'ACTIVE_SESSION_EXISTS',
+      'You already have an active game session.'
+    );
+  }
+
   for (let attempt = 1; attempt <= 5; attempt += 1) {
     try {
       return await sessionRepository.create({

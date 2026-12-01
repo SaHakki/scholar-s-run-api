@@ -12,6 +12,9 @@ router.use('/results', require('./results.routes'));
 // From here on, req.user says who is calling (or null).
 router.use(currentUser);
 
+router.use('/auth', require('./auth.routes'));
+router.use('/users', require('./user.routes'));
+
 // Mount your modules here, one line each. For example:
 router.use('/sessions/:code/questions', require('./question.routes'));
 router.use('/sessions', require('./session.routes'));

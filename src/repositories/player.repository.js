@@ -1,3 +1,4 @@
+const { Op } = require('sequelize');
 const { Seat, GameSession } = require('../models');
 
 // The seat of one account in one session, or null. This one query is the rejoin rule.
@@ -10,10 +11,19 @@ function countBySession(sessionId) {
 }
 
 // A seat of this account in a game that is being played right now, or null.
+// An expired game no longer blocks the player from joining another game.
 function findSeatInActiveGame(userId) {
   return Seat.findOne({
     where: { user_id: userId },
-    include: [{ model: GameSession, where: { status: 'ACTIVE' }, required: true, attributes: [] }],
+    include: [{
+      model: GameSession,
+      where: {
+        status: 'ACTIVE',
+        ends_at: { [Op.gt]: new Date() },
+      },
+      required: true,
+      attributes: [],
+    }],
   });
 }
 
@@ -25,6 +35,18 @@ function findAllBySession(sessionId) {
     order: [['seat_id', 'ASC']],
   });
 }
+
+function create(data) {
+  return Seat.create(data);
+}
+
+module.exports = {
+  findSeat,
+  countBySession,
+  findSeatInActiveGame,
+  findAllBySession,
+  create,
+};
 
 function create(data) {
   return Seat.create(data);
