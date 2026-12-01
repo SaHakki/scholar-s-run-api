@@ -9,4 +9,12 @@ function findByIds(ids) {
   return Location.findAll({ where: { location_id: ids } });
 }
 
-module.exports = { findById, findByIds };
+function findAll() {
+  return Location.findAll({ order: [['location_id', 'ASC']] });
+}
+
+function count() {
+  return Location.count();
+}
+
+module.exports = { findById, findByIds, findAll, count };

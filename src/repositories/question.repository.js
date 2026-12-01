@@ -1,4 +1,4 @@
-const { Op } = require('sequelize');
+const { Op, fn, col } = require('sequelize');
 const { Question, sequelize } = require('../models');
 const { toOffset } = require('../utils/paginate');
 
@@ -6,12 +6,20 @@ const { toOffset } = require('../utils/paginate');
 // "sort" is checked against an allow-list by the validator, because a column
 // name cannot be sent to the database as a safe parameter.
 function findAndCountBySession(sessionId, query = {}) {
-  const { page, limit, sort = 'question_id', order = 'asc', q, location_id: locationId } = query;
+  const {
+    page,
+    limit,
+    sort = 'question_id',
+    order = 'asc',
+    q,
+    location_id: locationId,
+  } = query;
 
   const where = { session_id: sessionId };
   if (locationId !== undefined) where.location_id = locationId;
+
   if (q) {
-    const escaped = q.replace(/[\\%_]/g, '\\$&');   // a search for "100%" means 100%, not "anything"
+    const escaped = q.replace(/[\\%_]/g, '\\$&');
     where.question_text = { [Op.iLike]: `%${escaped}%` };
   }
 
@@ -40,8 +48,28 @@ function findInSession(sessionId, questionId) {
 // (used when that question is being edited).
 function countAtLocation(sessionId, locationId, ignoreQuestionId = null) {
   const where = { session_id: sessionId, location_id: locationId };
-  if (ignoreQuestionId !== null) where.question_id = { [Op.ne]: ignoreQuestionId };
+  if (ignoreQuestionId !== null) {
+    where.question_id = { [Op.ne]: ignoreQuestionId };
+  }
   return Question.count({ where });
+}
+
+// Every question of one location in this game.
+function findAllByLocation(sessionId, locationId) {
+  return Question.findAll({
+    where: { session_id: sessionId, location_id: locationId },
+    order: [['question_id', 'ASC']],
+  });
+}
+
+// How many questions each location has: [{ location_id, total }, ...]
+function countsByLocation(sessionId) {
+  return Question.findAll({
+    attributes: ['location_id', [fn('COUNT', col('question_id')), 'total']],
+    where: { session_id: sessionId },
+    group: ['location_id'],
+    raw: true,
+  });
 }
 
 function create(data) {
@@ -72,6 +100,8 @@ module.exports = {
   findAllBySession,
   findInSession,
   countAtLocation,
+  findAllByLocation,
+  countsByLocation,
   create,
   createMany,
   update,
