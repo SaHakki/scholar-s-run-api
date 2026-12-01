@@ -14,7 +14,7 @@ module.exports = {
       throw new Error('Demo host not found. Run the demo-users seeder first.');
     }
 
-    // 2. Find the session, or create it if it doesn't exist.
+    // 2. Find or create the finished demo session.
     let [sessions] = await queryInterface.sequelize.query(
       'SELECT session_id, started_at FROM game_sessions WHERE join_code = :joinCode',
       { replacements: { joinCode } }
@@ -32,7 +32,7 @@ module.exports = {
         duration_seconds: 600,
         started_at: startedAt,
         ends_at: endsAt,
-        created_at: startedAt
+        created_at: startedAt,
       }]);
 
       [sessions] = await queryInterface.sequelize.query(
@@ -46,20 +46,21 @@ module.exports = {
     }
 
     const sessionId = sessions[0].session_id;
-    const startedAt = sessions[0].started_at;
+    const startedAt = new Date(sessions[0].started_at);
 
     // 3. Find the four demo player accounts.
     const [players] = await queryInterface.sequelize.query(
-      "SELECT user_id, school_id, full_name FROM users " +
-      "WHERE school_id IN ('2099-1002', '2099-1003', '2099-1004', '2099-1005') " +
-      "ORDER BY school_id"
+      `SELECT user_id, school_id, full_name
+       FROM users
+       WHERE school_id IN ('2099-1002', '2099-1003', '2099-1004', '2099-1005')
+       ORDER BY school_id`
     );
 
     if (players.length !== 4) {
       throw new Error('Expected four demo player accounts.');
     }
 
-    // 4. Create only the seats that are missing.
+    // 4. Create only missing seats.
     const [existingSeats] = await queryInterface.sequelize.query(
       'SELECT user_id FROM seats WHERE session_id = :sessionId',
       { replacements: { sessionId } }
@@ -75,7 +76,7 @@ module.exports = {
         session_id: sessionId,
         user_id: player.user_id,
         nickname: player.full_name,
-        joined_at: startedAt
+        joined_at: startedAt,
       }));
 
     if (newSeats.length > 0) {
@@ -96,7 +97,7 @@ module.exports = {
       '2099-1002': { energy: 3, points: 380, status: 'FINISHED' },
       '2099-1003': { energy: 3, points: 360, status: 'FINISHED' },
       '2099-1004': { energy: 2, points: 320, status: 'FINISHED' },
-      '2099-1005': { energy: 0, points: 280, status: 'ELIMINATED' }
+      '2099-1005': { energy: 0, points: 280, status: 'ELIMINATED' },
     };
 
     const [existingRuns] = await queryInterface.sequelize.query(
@@ -111,9 +112,7 @@ module.exports = {
       existingRuns.map((run) => Number(run.seat_id))
     );
 
-    const endedAt = new Date(
-      new Date(startedAt).getTime() + 10 * 60 * 1000
-    );
+    const endedAt = new Date(startedAt.getTime() + 10 * 60 * 1000);
 
     const newRuns = seats
       .filter((seat) => !existingRunSeats.has(Number(seat.seat_id)))
@@ -121,9 +120,7 @@ module.exports = {
         const result = runResults[seat.school_id];
 
         if (!result) {
-          throw new Error(
-            `Missing demo run results for ${seat.school_id}.`
-          );
+          throw new Error(`Missing demo run results for ${seat.school_id}.`);
         }
 
         const finalScore = result.status === 'ELIMINATED'
@@ -137,7 +134,7 @@ module.exports = {
           accumulated_points: result.points,
           final_score: finalScore,
           started_at: startedAt,
-          ended_at: endedAt
+          ended_at: endedAt,
         };
       });
 
@@ -168,12 +165,12 @@ module.exports = {
       ['BME Building', 'CICT Building'],
       ['CICT Building', 'The Library'],
       ['CICT Building', 'The Social Hall'],
-      ['The Library', 'The Social Hall']
+      ['The Library', 'The Social Hall'],
     ];
 
     const routeNames = connections.flatMap(([from, to]) => [
       [from, to],
-      [to, from]
+      [to, from],
     ]);
 
     const [existingRoutes] = await queryInterface.sequelize.query(
@@ -193,7 +190,7 @@ module.exports = {
 
       return {
         from_location_id: locationIds.get(from),
-        to_location_id: locationIds.get(to)
+        to_location_id: locationIds.get(to),
       };
     }).filter((route) => {
       const key = `${route.from_location_id}-${route.to_location_id}`;
@@ -213,7 +210,7 @@ module.exports = {
         choice_b: 'Favoritism',
         choice_c: 'Dishonesty',
         choice_d: 'Neglect',
-        correct_choice: 'A'
+        correct_choice: 'A',
       },
       {
         location: 'Manggahan',
@@ -222,7 +219,7 @@ module.exports = {
         choice_b: 'Mango',
         choice_c: 'Cranberry',
         choice_d: 'Raspberry',
-        correct_choice: 'B'
+        correct_choice: 'B',
       },
       {
         location: 'The Clinic',
@@ -231,7 +228,7 @@ module.exports = {
         choice_b: 'Ignoring hand hygiene',
         choice_c: 'Washing hands properly',
         choice_d: 'Reusing disposable gloves',
-        correct_choice: 'C'
+        correct_choice: 'C',
       },
       {
         location: 'The Library',
@@ -240,7 +237,7 @@ module.exports = {
         choice_b: 'An unverified social post',
         choice_c: 'An unrelated advertisement',
         choice_d: 'A credible, relevant source',
-        correct_choice: 'D'
+        correct_choice: 'D',
       },
       {
         location: 'The Social Hall',
@@ -249,7 +246,7 @@ module.exports = {
         choice_b: 'Preventing communication',
         choice_c: 'Avoiding shared responsibility',
         choice_d: 'Discouraging cooperation',
-        correct_choice: 'A'
+        correct_choice: 'A',
       },
       {
         location: 'ICT Building',
@@ -258,7 +255,7 @@ module.exports = {
         choice_b: 'CPU',
         choice_c: 'Keyboard',
         choice_d: 'Printer',
-        correct_choice: 'B'
+        correct_choice: 'B',
       },
       {
         location: 'BME Building',
@@ -267,7 +264,7 @@ module.exports = {
         choice_b: 'Guarantee a profit',
         choice_c: 'Plan income and expenses',
         choice_d: 'Avoid tracking spending',
-        correct_choice: 'C'
+        correct_choice: 'C',
       },
       {
         location: 'CICT Building',
@@ -276,8 +273,8 @@ module.exports = {
         choice_b: 'Sharing passwords publicly',
         choice_c: 'Disabling every security measure',
         choice_d: 'Using a strong, unique password',
-        correct_choice: 'D'
-      }
+        correct_choice: 'D',
+      },
     ];
 
     const [existingQuestions] = await queryInterface.sequelize.query(
@@ -293,9 +290,7 @@ module.exports = {
       const locationId = locationIds.get(question.location);
 
       if (!locationId) {
-        throw new Error(
-          `Campus location missing for question: ${question.location}`
-        );
+        throw new Error(`Campus location missing for question: ${question.location}`);
       }
 
       return {
@@ -306,7 +301,7 @@ module.exports = {
         choice_b: question.choice_b,
         choice_c: question.choice_c,
         choice_d: question.choice_d,
-        correct_choice: question.correct_choice
+        correct_choice: question.correct_choice,
       };
     }).filter(
       (question) => !locationsWithQuestions.has(Number(question.location_id))
@@ -316,7 +311,8 @@ module.exports = {
       await queryInterface.bulkInsert('questions', questionRows);
     }
 
-    // 8. Seed one completed, non-perfect ICT Building visit per run.
+    // 8. Ensure the finished demo game has enough distinct ICT question IDs
+    // for its historical answer attempts.
     const [ictLocationRows] = await queryInterface.sequelize.query(
       "SELECT location_id FROM locations WHERE name = 'ICT Building'"
     );
@@ -327,14 +323,68 @@ module.exports = {
 
     const ictLocationId = Number(ictLocationRows[0].location_id);
 
+    let [ictQuestions] = await queryInterface.sequelize.query(
+      `SELECT question_id, question_text, choice_a, choice_b,
+              choice_c, choice_d, correct_choice
+       FROM questions
+       WHERE session_id = :sessionId
+         AND location_id = :locationId
+       ORDER BY question_id`,
+      { replacements: { sessionId, locationId: ictLocationId } }
+    );
+
+    // The finished demo game is historical sample data. These additional
+    // labelled question rows give each historical attempt its own question ID.
+    if (ictQuestions.length === 0) {
+      throw new Error('The demo ICT Building question was not found.');
+    }
+
+    const neededQuestions = Math.max(0, 21 - ictQuestions.length);
+    const sourceQuestion = ictQuestions[0];
+    const extraQuestions = [];
+
+    for (let i = 1; i <= neededQuestions; i += 1) {
+      extraQuestions.push({
+        session_id: sessionId,
+        location_id: ictLocationId,
+        question_text: `[Demo history ${i}] ${sourceQuestion.question_text}`,
+        choice_a: sourceQuestion.choice_a,
+        choice_b: sourceQuestion.choice_b,
+        choice_c: sourceQuestion.choice_c,
+        choice_d: sourceQuestion.choice_d,
+        correct_choice: sourceQuestion.correct_choice,
+      });
+    }
+
+    if (extraQuestions.length > 0) {
+      await queryInterface.bulkInsert('questions', extraQuestions);
+    }
+
+    [ictQuestions] = await queryInterface.sequelize.query(
+      `SELECT question_id, correct_choice
+       FROM questions
+       WHERE session_id = :sessionId
+         AND location_id = :locationId
+       ORDER BY question_id`,
+      { replacements: { sessionId, locationId: ictLocationId } }
+    );
+
+    if (ictQuestions.length < 21) {
+      throw new Error('The demo ICT question bank must contain at least 21 questions.');
+    }
+
+    // 9. Seed one completed, non-perfect ICT visit per run.
     const [existingVisits] = await queryInterface.sequelize.query(
-      'SELECT run_id, location_id FROM location_visits'
+      `SELECT lv.run_id, lv.location_id
+       FROM location_visits lv
+       JOIN runs r ON r.run_id = lv.run_id
+       JOIN seats s ON s.seat_id = r.seat_id
+       WHERE s.session_id = :sessionId`,
+      { replacements: { sessionId } }
     );
 
     const existingVisitKeys = new Set(
-      existingVisits.map(
-        (visit) => `${visit.run_id}-${visit.location_id}`
-      )
+      existingVisits.map((visit) => `${visit.run_id}-${visit.location_id}`)
     );
 
     const [allRuns] = await queryInterface.sequelize.query(
@@ -346,23 +396,20 @@ module.exports = {
     );
 
     const newVisits = allRuns
-      .filter(
-        (run) =>
-          !existingVisitKeys.has(`${run.run_id}-${ictLocationId}`)
-      )
+      .filter((run) => !existingVisitKeys.has(`${run.run_id}-${ictLocationId}`))
       .map((run) => ({
         run_id: run.run_id,
         location_id: ictLocationId,
         visit_number: 1,
         is_perfect: false,
         entered_at: new Date(startedAt.getTime() + 60 * 1000),
-        completed_at: new Date(startedAt.getTime() + 90 * 1000)
+        completed_at: new Date(startedAt.getTime() + 90 * 1000),
       }));
 
     if (newVisits.length > 0) {
       await queryInterface.bulkInsert('location_visits', newVisits);
     }
-    
+
     // Add a perfect Clinic visit for the first demo player.
     const [firstPlayerRuns] = await queryInterface.sequelize.query(
       `SELECT r.run_id
@@ -379,52 +426,29 @@ module.exports = {
     }
 
     const clinicRunId = Number(firstPlayerRuns[0].run_id);
+    const clinicLocationId = Number(locationIds.get('The Clinic'));
 
     const [clinicVisits] = await queryInterface.sequelize.query(
       `SELECT location_visit_id
        FROM location_visits
        WHERE run_id = :runId
          AND location_id = :locationId`,
-      {
-        replacements: {
-          runId: clinicRunId,
-          locationId: locationIds.get('The Clinic')
-        }
-      }
+      { replacements: { runId: clinicRunId, locationId: clinicLocationId } }
     );
 
     if (clinicVisits.length === 0) {
       await queryInterface.bulkInsert('location_visits', [{
         run_id: clinicRunId,
-        location_id: locationIds.get('The Clinic'),
+        location_id: clinicLocationId,
         visit_number: 2,
         is_perfect: true,
         entered_at: new Date(startedAt.getTime() + 100 * 1000),
-        completed_at: new Date(startedAt.getTime() + 120 * 1000)
+        completed_at: new Date(startedAt.getTime() + 120 * 1000),
       }]);
     }
 
-    // 9. Seed answer attempts that match each demo run's score and Energy.
-    const [ictQuestionRows] = await queryInterface.sequelize.query(
-      `SELECT question_id, correct_choice
-       FROM questions
-       WHERE session_id = :sessionId
-         AND location_id = :locationId
-       LIMIT 1`,
-      {
-        replacements: {
-          sessionId,
-          locationId: ictLocationId
-        }
-      }
-    );
-
-    if (ictQuestionRows.length === 0) {
-      throw new Error('Demo ICT Building question was not found.');
-    }
-
-    const ictQuestion = ictQuestionRows[0];
-
+    // 10. Seed answer attempts. Every attempt in one visit receives a
+    // different question ID, satisfying uq_attempts_visit_question.
     const [ictVisitRows] = await queryInterface.sequelize.query(
       `SELECT lv.location_visit_id, lv.run_id
        FROM location_visits lv
@@ -432,18 +456,13 @@ module.exports = {
        JOIN seats s ON s.seat_id = r.seat_id
        WHERE lv.location_id = :locationId
          AND s.session_id = :sessionId`,
-      {
-        replacements: {
-          locationId: ictLocationId,
-          sessionId
-        }
-      }
+      { replacements: { locationId: ictLocationId, sessionId } }
     );
 
     const visitByRunId = new Map(
       ictVisitRows.map((visit) => [
         Number(visit.run_id),
-        Number(visit.location_visit_id)
+        Number(visit.location_visit_id),
       ])
     );
 
@@ -457,7 +476,8 @@ module.exports = {
     );
 
     const [existingAttempts] = await queryInterface.sequelize.query(
-      `SELECT qa.location_visit_id, qa.question_id
+      `SELECT qa.location_visit_id, qa.question_id,
+              qa.is_correct
        FROM question_attempts qa
        JOIN location_visits lv
          ON lv.location_visit_id = qa.location_visit_id
@@ -467,31 +487,26 @@ module.exports = {
       { replacements: { sessionId } }
     );
 
-    const runsWithAttempts = new Set(
-      existingAttempts.map(
-        (attempt) =>
-          `${attempt.location_visit_id}-${attempt.question_id}`
-      )
-    );
+    const attemptsByVisit = new Map();
 
-    const wrongChoice =
-      ictQuestion.correct_choice === 'A' ? 'B' : 'A';
+    for (const attempt of existingAttempts) {
+      const visitId = Number(attempt.location_visit_id);
+
+      if (!attemptsByVisit.has(visitId)) {
+        attemptsByVisit.set(visitId, []);
+      }
+
+      attemptsByVisit.get(visitId).push(attempt);
+    }
 
     const attemptRows = [];
 
     for (const run of demoRuns) {
-      const locationVisitId = visitByRunId.get(Number(run.run_id));
+      const runId = Number(run.run_id);
+      const visitId = visitByRunId.get(runId);
 
-      if (!locationVisitId) {
-        throw new Error(
-          `No ICT Building visit found for run ${run.run_id}.`
-        );
-      }
-
-      const attemptKey = `${locationVisitId}-${ictQuestion.question_id}`;
-
-      if (runsWithAttempts.has(attemptKey)) {
-        continue;
+      if (!visitId) {
+        throw new Error(`No ICT Building visit found for run ${runId}.`);
       }
 
       const correctCount = Number(run.accumulated_points) / 20;
@@ -503,28 +518,67 @@ module.exports = {
         !Number.isInteger(wrongCount) ||
         wrongCount < 0
       ) {
+        throw new Error(`Invalid demo score or Energy for run ${runId}.`);
+      }
+
+      const currentAttempts = attemptsByVisit.get(visitId) || [];
+      const currentCorrect = currentAttempts.filter((a) => a.is_correct).length;
+      const currentWrong = currentAttempts.length - currentCorrect;
+
+      if (currentCorrect > correctCount || currentWrong > wrongCount) {
         throw new Error(
-          `Invalid demo score or Energy for run ${run.run_id}.`
+          `Existing demo attempts for run ${runId} exceed its expected score or Energy.`
         );
       }
 
-      const totalAttempts = correctCount + wrongCount;
+      const usedQuestionIds = new Set(
+        currentAttempts.map((attempt) => Number(attempt.question_id))
+      );
 
-      for (let i = 0; i < totalAttempts; i++) {
-        const isCorrect = i < correctCount;
+      const availableQuestions = ictQuestions.filter(
+        (question) => !usedQuestionIds.has(Number(question.question_id))
+      );
+
+      const correctNeeded = correctCount - currentCorrect;
+      const wrongNeeded = wrongCount - currentWrong;
+      const neededAttempts = correctNeeded + wrongNeeded;
+
+      if (availableQuestions.length < neededAttempts) {
+        throw new Error(`Not enough unused ICT questions for run ${runId}.`);
+      }
+
+      let questionIndex = 0;
+
+      for (let i = 0; i < correctNeeded; i += 1) {
+        const question = availableQuestions[questionIndex++];
 
         attemptRows.push({
-          location_visit_id: locationVisitId,
-          question_id: ictQuestion.question_id,
-          selected_choice: isCorrect
-            ? ictQuestion.correct_choice
-            : wrongChoice,
-          is_correct: isCorrect,
-          points_awarded: isCorrect ? 20 : 0,
-          energy_delta: isCorrect ? 0 : -1,
+          location_visit_id: visitId,
+          question_id: question.question_id,
+          selected_choice: question.correct_choice,
+          is_correct: true,
+          points_awarded: 20,
+          energy_delta: 0,
           answered_at: new Date(
-            startedAt.getTime() + (61 + i) * 1000
-          )
+            startedAt.getTime() + (61 + currentAttempts.length + i) * 1000
+          ),
+        });
+      }
+
+      for (let i = 0; i < wrongNeeded; i += 1) {
+        const question = availableQuestions[questionIndex++];
+        const wrongChoice = question.correct_choice === 'A' ? 'B' : 'A';
+
+        attemptRows.push({
+          location_visit_id: visitId,
+          question_id: question.question_id,
+          selected_choice: wrongChoice,
+          is_correct: false,
+          points_awarded: 0,
+          energy_delta: -1,
+          answered_at: new Date(
+            startedAt.getTime() + (61 + currentAttempts.length + correctNeeded + i) * 1000
+          ),
         });
       }
     }
@@ -532,43 +586,30 @@ module.exports = {
     if (attemptRows.length > 0) {
       await queryInterface.bulkInsert('question_attempts', attemptRows);
     }
-  
-    // 10. Record the perfect Clinic visit, answer, and Energy reward.
-    const clinicLocationId = Number(locationIds.get('The Clinic'));
 
+    // 11. Record the perfect Clinic visit, answer, and Energy reward.
     const [clinicVisitRows] = await queryInterface.sequelize.query(
       `SELECT location_visit_id
        FROM location_visits
        WHERE run_id = :runId
          AND location_id = :locationId`,
-      {
-        replacements: {
-          runId: clinicRunId,
-          locationId: clinicLocationId
-        }
-      }
+      { replacements: { runId: clinicRunId, locationId: clinicLocationId } }
     );
 
     if (clinicVisitRows.length === 0) {
       throw new Error('The first demo player Clinic visit was not found.');
     }
 
-    const clinicVisitId = Number(
-      clinicVisitRows[0].location_visit_id
-    );
+    const clinicVisitId = Number(clinicVisitRows[0].location_visit_id);
 
     const [clinicQuestionRows] = await queryInterface.sequelize.query(
       `SELECT question_id, correct_choice
        FROM questions
        WHERE session_id = :sessionId
          AND location_id = :locationId
+       ORDER BY question_id
        LIMIT 1`,
-      {
-        replacements: {
-          sessionId,
-          locationId: clinicLocationId
-        }
-      }
+      { replacements: { sessionId, locationId: clinicLocationId } }
     );
 
     if (clinicQuestionRows.length === 0) {
@@ -577,19 +618,13 @@ module.exports = {
 
     const clinicQuestion = clinicQuestionRows[0];
 
-    const [existingClinicAttempts] =
-      await queryInterface.sequelize.query(
-        `SELECT location_visit_id
-         FROM question_attempts
-         WHERE location_visit_id = :visitId
-           AND question_id = :questionId`,
-        {
-          replacements: {
-            visitId: clinicVisitId,
-            questionId: clinicQuestion.question_id
-          }
-        }
-      );
+    const [existingClinicAttempts] = await queryInterface.sequelize.query(
+      `SELECT location_visit_id
+       FROM question_attempts
+       WHERE location_visit_id = :visitId
+         AND question_id = :questionId`,
+      { replacements: { visitId: clinicVisitId, questionId: clinicQuestion.question_id } }
+    );
 
     if (existingClinicAttempts.length === 0) {
       await queryInterface.bulkInsert('question_attempts', [{
@@ -599,30 +634,24 @@ module.exports = {
         is_correct: true,
         points_awarded: 20,
         energy_delta: 0,
-        answered_at: new Date(startedAt.getTime() + 110 * 1000)
+        answered_at: new Date(startedAt.getTime() + 110 * 1000),
       }]);
     }
 
-    const [existingClinicClaims] =
-      await queryInterface.sequelize.query(
-        `SELECT reward_claim_id
-         FROM location_rewards_claimed
-         WHERE run_id = :runId
-           AND location_id = :locationId`,
-        {
-          replacements: {
-            runId: clinicRunId,
-            locationId: clinicLocationId
-          }
-        }
-      );
+    const [existingClinicClaims] = await queryInterface.sequelize.query(
+      `SELECT reward_claim_id
+       FROM location_rewards_claimed
+       WHERE run_id = :runId
+         AND location_id = :locationId`,
+      { replacements: { runId: clinicRunId, locationId: clinicLocationId } }
+    );
 
     if (existingClinicClaims.length === 0) {
       await queryInterface.bulkInsert('location_rewards_claimed', [{
         run_id: clinicRunId,
         location_id: clinicLocationId,
         energy_awarded: 1,
-        claimed_at: new Date(startedAt.getTime() + 120 * 1000)
+        claimed_at: new Date(startedAt.getTime() + 120 * 1000),
       }]);
     }
 
@@ -632,7 +661,7 @@ module.exports = {
       {
         energy: 4,
         accumulated_points: 400,
-        final_score: 560
+        final_score: 560,
       },
       { run_id: clinicRunId }
     );
@@ -653,7 +682,5 @@ module.exports = {
         { session_id: sessions[0].session_id }
       );
     }
-  }
+  },
 };
-
-

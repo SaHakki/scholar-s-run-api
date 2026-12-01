@@ -15,7 +15,8 @@ function toJson(session) {
 }
 
 async function create(req, res) {
-  const session = await sessionService.create(req.user);
+  const options = matchedData(req, { locations: ['body'] });
+  const session = await sessionService.create(req.user, options);
   res.status(201).json(toJson(session));
 }
 

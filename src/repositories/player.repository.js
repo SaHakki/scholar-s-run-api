@@ -47,9 +47,3 @@ module.exports = {
   findAllBySession,
   create,
 };
-
-function create(data) {
-  return Seat.create(data);
-}
-
-module.exports = { findSeat, countBySession, findSeatInActiveGame, findAllBySession, create };
