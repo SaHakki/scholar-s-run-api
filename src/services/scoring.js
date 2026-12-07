@@ -49,7 +49,12 @@ function rankPlayers(players) {
     const accuracyDifference = compareAccuracy(a, b);
     if (accuracyDifference !== 0) return accuracyDifference;
 
-    return b.correct - a.correct;
+    if (b.correct !== a.correct) {
+      return b.correct - a.correct;
+    }
+
+    // Deterministic ordering for players with equal ranking criteria.
+    return String(a.nickname || '').localeCompare(String(b.nickname || ''));
   });
 
   let previous = null;

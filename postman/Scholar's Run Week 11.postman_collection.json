@@ -1,11 +1,11 @@
 {
   "info": {
-    "_postman_id": "015b1665-9323-4f68-8804-16cf45527c80",
-    "name": "Scholar's Run Copy",
+    "_postman_id": "1fe9f878-e642-49c1-8a7e-00a9af2b65f3",
+    "name": "Scholar's Run",
     "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "58965368",
-    "_collection_link": "https://go.postman.co/collection/58965368-015b1665-9323-4f68-8804-16cf45527c80?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/58965368-1fe9f878-e642-49c1-8a7e-00a9af2b65f3?source=collection_link"
   },
   "item": [
     {
@@ -891,8 +891,12 @@
                 "exec": [
                   "pm.test(\"Session created successfully\", function () {",
                   "    pm.response.to.have.status(201);",
-                  "});",
-                  "pm.collectionVariables.set(\"lobbyCode\", pm.response.json().code);"
+                  "",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.duration_seconds).to.eql(5);",
+                  "",
+                  "    pm.collectionVariables.set(\"lobbyCode\", response.code);",
+                  "});"
                 ]
               }
             }
@@ -905,6 +909,15 @@
                 "value": "Bearer {{hostToken}}"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"duration_seconds\": 5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/sessions",
               "host": [
@@ -1147,6 +1160,58 @@
           "response": []
         },
         {
+          "name": "Game - Bulk add 17 questions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"17 questions were created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    pm.expect(pm.response.json().data.length).to.eql(17);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questions\": [\n    {\n      \"location_id\": 1,\n      \"question_text\": \"Demo question 1 for location 1\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 2,\n      \"question_text\": \"Demo question 1 for location 2\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 3,\n      \"question_text\": \"Demo question 1 for location 3\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 4,\n      \"question_text\": \"Demo question 1 for location 4\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 6,\n      \"question_text\": \"Demo question 1 for location 6\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 7,\n      \"question_text\": \"Demo question 1 for location 7\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 8,\n      \"question_text\": \"Demo question 1 for location 8\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 1 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 2 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 3 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 4 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 5 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 6 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 7 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 8 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 9 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 10 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{lobbyCode}}/questions/bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{lobbyCode}}",
+                "questions",
+                "bulk"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
           "name": "PATCH - Start session with sufficient players",
           "event": [
             {
@@ -1284,7 +1349,7 @@
           "response": []
         },
         {
-          "name": "PATCH - Finish active session",
+          "name": "GET - Verify session finished",
           "event": [
             {
               "listen": "test",
@@ -1293,28 +1358,31 @@
                 "exec": [
                   "pm.test(\"Session finishes successfully\", function () {",
                   "    pm.response.to.have.status(200);",
+                  "",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.status).to.eql(\"FINISHED\");",
                   "});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function () {}, 6000);"
                 ]
               }
             }
           ],
           "request": {
-            "method": "PATCH",
+            "method": "GET",
             "header": [
               {
                 "key": "Authorization",
                 "value": "Bearer {{hostToken}}"
               }
             ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n  \"status\": \"FINISHED\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "{{baseUrl}}/sessions/{{lobbyCode}}",
               "host": [
@@ -1623,8 +1691,21 @@
               {
                 "key": "Authorization",
                 "value": "Bearer {{hostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"duration_seconds\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/sessions",
               "host": [
@@ -1632,6 +1713,58 @@
               ],
               "path": [
                 "sessions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Add questions to one-game-at-a-time test session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"17 questions were created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    pm.expect(pm.response.json().data.length).to.eql(17);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questions\": [\n    {\n      \"location_id\": 1,\n      \"question_text\": \"Demo question 1 for location 1\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 2,\n      \"question_text\": \"Demo question 1 for location 2\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 3,\n      \"question_text\": \"Demo question 1 for location 3\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 4,\n      \"question_text\": \"Demo question 1 for location 4\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 6,\n      \"question_text\": \"Demo question 1 for location 6\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 7,\n      \"question_text\": \"Demo question 1 for location 7\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 8,\n      \"question_text\": \"Demo question 1 for location 8\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 1 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 2 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 3 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 4 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 5 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 6 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 7 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 8 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 9 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 10 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{activeCode}}/questions/bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{activeCode}}",
+                "questions",
+                "bulk"
               ]
             }
           },
@@ -1775,17 +1908,54 @@
           "response": []
         },
         {
-          "name": "POST - Create second waiting session (one-game-at-a-time test)",
+          "name": "POST - Host can create a second waiting session",
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Second waiting session created successfully\", function () {",
+                  "pm.test(\"A host may run more than one game\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Create waiting session (Other HOST)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Other HOST creates waiting session successfully\", function () {",
                   "    pm.response.to.have.status(201);",
                   "});",
-                  "pm.collectionVariables.set(\"waitingCode\", pm.response.json().code);"
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"waitingCode\",",
+                  "    pm.response.json().code",
+                  ");"
                 ]
               }
             }
@@ -1798,6 +1968,15 @@
                 "value": "Bearer {{otherHostToken}}"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"status\": \"ACTIVE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/sessions",
               "host": [
@@ -1857,37 +2036,37 @@
           "response": []
         },
         {
-          "name": "CLEANUP - Finish the active-game test session",
+          "name": "CLEANUP - Wait for the active-game test session to end",
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Active-game test session finished\", function () {",
-                  "    pm.response.to.have.status(200);",
-                  "});"
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"The timer closed the game\", function () { pm.expect(pm.response.json().status).to.eql(\"FINISHED\"); });"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Wait for the shared timer; the next request closes the game.",
+                  "setTimeout(function () {}, 9000);"
                 ]
               }
             }
           ],
           "request": {
-            "method": "PATCH",
+            "method": "GET",
             "header": [
               {
                 "key": "Authorization",
                 "value": "Bearer {{hostToken}}"
               }
             ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"FINISHED\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "{{baseUrl}}/sessions/{{activeCode}}",
               "host": [
@@ -2047,6 +2226,26 @@
           "name": "W12 - Register User",
           "event": [
             {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const timestamp = Date.now();",
+                  "const randomNumber = Math.floor(1000 + Math.random() * 9000);",
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"newSchoolId\",",
+                  "    `2099-${randomNumber}`",
+                  ");",
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"newEmail\",",
+                  "    `test.registration.${timestamp}@example.com`",
+                  ");"
+                ]
+              }
+            },
+            {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
@@ -2055,10 +2254,18 @@
                   "    pm.response.to.have.status(201);",
                   "});",
                   "",
-                  "pm.test(\"Response does not expose password hash\", function () {",
-                  "    pm.expect(pm.response.json().user).to.not.have.property(\"password_hash\");",
-                  "});",
-                  "pm.collectionVariables.set(\"registeredUserId\", pm.response.json().user.user_id);"
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.test(\"Response does not expose password hash\", function () {",
+                  "        pm.expect(response.user).to.not.have.property(\"password_hash\");",
+                  "    });",
+                  "",
+                  "    pm.collectionVariables.set(",
+                  "        \"registeredUserId\",",
+                  "        response.user.user_id",
+                  "    );",
+                  "}"
                 ]
               }
             }
@@ -2315,6 +2522,26 @@
                   "pm.test(\"Requested ADMIN role is ignored\", function () {",
                   "    pm.expect(pm.response.json().user.role).to.eql(\"PLAYER\");",
                   "});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const timestamp = Date.now();",
+                  "const randomNumber = Math.floor(1000 + Math.random() * 9000);",
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"newSchoolId2\",",
+                  "    `2099-${randomNumber}`",
+                  ");",
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"newEmail2\",",
+                  "    `test.admin.${timestamp}@example.com`",
+                  ");"
                 ]
               }
             }
@@ -2684,6 +2911,4277 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "W13 - Question Bank",
+      "item": [
+        {
+          "name": "GET - List questions with pagination",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Paginated question list returns 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "",
+                  "pm.test(\"Response has data and meta\", function () {",
+                  "    pm.expect(json).to.have.property(\"data\");",
+                  "    pm.expect(json).to.have.property(\"meta\");",
+                  "});",
+                  "",
+                  "pm.test(\"Pagination metadata is correct\", function () {",
+                  "    pm.expect(json.meta.page).to.eql(1);",
+                  "    pm.expect(json.meta.limit).to.eql(5);",
+                  "    pm.expect(json.meta.total).to.be.a(\"number\");",
+                  "    pm.expect(json.meta.pages).to.be.a(\"number\");",
+                  "});",
+                  "",
+                  "pm.test(\"Data is an array with at most five questions\", function () {",
+                  "    pm.expect(json.data).to.be.an(\"array\");",
+                  "    pm.expect(json.data.length).to.be.at.most(5);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/472916/questions?page=1&limit=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "472916",
+                "questions"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Search questions with no results",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Empty search returns 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "",
+                  "pm.test(\"Search returns an empty data array\", function () {",
+                  "    pm.expect(json.data).to.be.an(\"array\");",
+                  "    pm.expect(json.data).to.have.lengthOf(0);",
+                  "});",
+                  "",
+                  "pm.test(\"Pagination metadata is included\", function () {",
+                  "    pm.expect(json.meta).to.exist;",
+                  "    pm.expect(json.meta.total).to.eql(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/472916/questions?q=zzznomatch123",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "472916",
+                "questions"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "zzznomatch123"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Reject invalid sort parameter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid sort parameter returns 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Error response contains an error\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"error\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/472916/questions?sort=invalid_column",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "472916",
+                "questions"
+              ],
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "invalid_column"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Retrieve session with questions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Session with questions returns 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "",
+                  "pm.test(\"Response contains session details\", function () {",
+                  "    pm.expect(json).to.be.an(\"object\");",
+                  "    pm.expect(json).to.have.property(\"code\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains questions array\", function () {",
+                  "    pm.expect(json).to.have.property(\"questions\");",
+                  "    pm.expect(json.questions).to.be.an(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/472916?include=questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "472916"
+              ],
+              "query": [
+                {
+                  "key": "include",
+                  "value": "questions"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Create question bank test session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Question bank session created successfully\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "",
+                  "pm.test(\"Response contains a session code\", function () {",
+                  "    pm.expect(json).to.have.property(\"code\");",
+                  "});",
+                  "",
+                  "pm.test(\"Session starts in WAITING status\", function () {",
+                  "    pm.expect(json.status).to.eql(\"WAITING\");",
+                  "});",
+                  "",
+                  "if (json.code) {",
+                  "    pm.collectionVariables.set(\"questionBankCode\", json.code);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherHostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"duration_seconds\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Join question bank test session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PLAYER joins question bank session\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "",
+                  "pm.test(\"Response confirms player joined\", function () {",
+                  "    pm.expect(json).to.be.an(\"object\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nickname\": \"M2TestPlayer\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{questionBankCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{questionBankCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Join second player to question bank session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Second PLAYER joins question bank session\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "",
+                  "pm.test(\"Second player joined with the expected nickname\", function () {",
+                  "    pm.expect(json.nickname).to.eql(\"M2SecondPlayer\");",
+                  "    pm.expect(json.rejoined).to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{week11Player2Token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nickname\": \"M2SecondPlayer\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{questionBankCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{questionBankCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Create a question",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Question created successfully\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "",
+                  "pm.test(\"Response contains the question details\", function () {",
+                  "    pm.expect(json).to.have.property(\"id\");",
+                  "    pm.expect(json.question_text).to.eql(\"What is the main purpose of a library?\");",
+                  "    pm.expect(json.location_id).to.eql(1);",
+                  "    pm.expect(json.correct_choice).to.eql(\"A\");",
+                  "});",
+                  "",
+                  "if (json.id) {",
+                  "    pm.collectionVariables.set(\"questionBankQuestionId\", json.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherHostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"location_id\": 1,\r\n    \"question_text\": \"What is the main purpose of a library?\",\r\n    \"choice_a\": \"To borrow and read books\",\r\n    \"choice_b\": \"To prepare meals\",\r\n    \"choice_c\": \"To repair computers\",\r\n    \"choice_d\": \"To play sports\",\r\n    \"correct_choice\": \"A\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{questionBankCode}}/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{questionBankCode}}",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Reject invalid correct choice",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid correct choice returns 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Validation error identifies correct_choice\", function () {",
+                  "    const json = pm.response.json();",
+                  "",
+                  "    pm.expect(json.error.code).to.eql(\"VALIDATION_FAILED\");",
+                  "",
+                  "    const details = json.error.details;",
+                  "    pm.expect(details.some(item => item.field === \"correct_choice\")).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherHostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"location_id\": 1,\r\n    \"question_text\": \"This question should be rejected\",\r\n    \"choice_a\": \"Option A\",\r\n    \"choice_b\": \"Option B\",\r\n    \"choice_c\": \"Option C\",\r\n    \"choice_d\": \"Option D\",\r\n    \"correct_choice\": \"AB\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{questionBankCode}}/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{questionBankCode}}",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Reject PLAYER question creation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PLAYER cannot create questions\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "pm.test(\"Response identifies forbidden access\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.error.code).to.eql(\"FORBIDDEN\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"location_id\": 1,\r\n    \"question_text\": \"A player should not be able to add this\",\r\n    \"choice_a\": \"Option A\",\r\n    \"choice_b\": \"Option B\",\r\n    \"choice_c\": \"Option C\",\r\n    \"choice_d\": \"Option D\",\r\n    \"correct_choice\": \"A\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{questionBankCode}}/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{questionBankCode}}",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Retrieve created question",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Retrieve question returns 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "",
+                  "pm.test(\"Retrieved question has the correct ID\", function () {",
+                  "    pm.expect(json.id).to.eql(",
+                  "        Number(pm.collectionVariables.get(\"questionBankQuestionId\"))",
+                  "    );",
+                  "});",
+                  "",
+                  "pm.test(\"Retrieved question has the correct content\", function () {",
+                  "    pm.expect(json.question_text).to.eql(\"What is the main purpose of a library?\");",
+                  "    pm.expect(json.correct_choice).to.eql(\"A\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherHostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{questionBankCode}}/questions/{{questionBankQuestionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{questionBankCode}}",
+                "questions",
+                "{{questionBankQuestionId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT - Upload valid question picture",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Valid picture upload returns 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "",
+                  "pm.test(\"Question now has a picture URL\", function () {",
+                  "    pm.expect(json.picture).to.be.a(\"string\");",
+                  "    pm.expect(json.picture).to.include(\"/uploads/pictures/\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherHostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "cover",
+                  "type": "file",
+                  "src": [
+                    "postman/fixtures/cover.png"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{questionBankCode}}/questions/{{questionBankQuestionId}}/cover",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{questionBankCode}}",
+                "questions",
+                "{{questionBankQuestionId}}",
+                "cover"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT - Upload invalid picture type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid picture type returns 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Error identifies invalid file type\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.error.code).to.eql(\"INVALID_FILE_TYPE\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherHostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "cover",
+                  "type": "file",
+                  "src": [
+                    "postman/fixtures/not-a-picture.txt"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{questionBankCode}}/questions/{{questionBankQuestionId}}/cover",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{questionBankCode}}",
+                "questions",
+                "{{questionBankQuestionId}}",
+                "cover"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT - Upload oversized picture",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Oversized picture returns 413\", function () {",
+                  "    pm.response.to.have.status(413);",
+                  "});",
+                  "",
+                  "pm.test(\"Error identifies file size limit\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.error.code).to.eql(\"FILE_TOO_LARGE\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherHostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "cover",
+                  "type": "file",
+                  "src": [
+                    "postman/fixtures/too-big.png"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{questionBankCode}}/questions/{{questionBankQuestionId}}/cover",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{questionBankCode}}",
+                "questions",
+                "{{questionBankQuestionId}}",
+                "cover"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Bulk add 17 questions to the question bank session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"17 questions were created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    pm.expect(pm.response.json().data.length).to.eql(17);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherHostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questions\": [\n    {\n      \"location_id\": 1,\n      \"question_text\": \"Demo question 1 for location 1\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 2,\n      \"question_text\": \"Demo question 1 for location 2\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 3,\n      \"question_text\": \"Demo question 1 for location 3\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 4,\n      \"question_text\": \"Demo question 1 for location 4\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 6,\n      \"question_text\": \"Demo question 1 for location 6\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 7,\n      \"question_text\": \"Demo question 1 for location 7\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 8,\n      \"question_text\": \"Demo question 1 for location 8\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 1 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 2 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 3 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 4 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 5 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 6 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 7 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 8 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 9 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 10 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{questionBankCode}}/questions/bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{questionBankCode}}",
+                "questions",
+                "bulk"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH - Start question bank test session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Question bank session starts successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "",
+                  "pm.test(\"Session status changes to ACTIVE\", function () {",
+                  "    pm.expect(json.status).to.eql(\"ACTIVE\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherHostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\": \"ACTIVE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{questionBankCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{questionBankCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT - Reject question edit in active session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Editing a question in an active session returns 409\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "",
+                  "pm.test(\"Error identifies the session conflict\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.error.code).to.eql(\"SESSION_NOT_EDITABLE\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherHostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"question_text\": \"This edit should be rejected because the game is active\",\r\n    \"choice_a\": \"Option A\",\r\n    \"choice_b\": \"Option B\",\r\n    \"choice_c\": \"Option C\",\r\n    \"choice_d\": \"Option D\",\r\n    \"correct_choice\": \"B\",\r\n    \"location_id\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{questionBankCode}}/questions/{{questionBankQuestionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{questionBankCode}}",
+                "questions",
+                "{{questionBankQuestionId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Question bank session ended by its timer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"The timer closed the game\", function () { pm.expect(pm.response.json().status).to.eql(\"FINISHED\"); });"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Wait for the shared timer; the next request closes the game.",
+                  "setTimeout(function () {}, 6000);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherHostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{questionBankCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{questionBankCode}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Play a whole game",
+      "item": [
+        {
+          "name": "Setup - Register player A",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Fresh players for every run: this folder never depends on leftovers.",
+                  "const tag = Math.floor(1000 + Math.random() * 9000);",
+                  "pm.collectionVariables.set(\"gameSchoolA\", `2096-${tag}`);",
+                  "pm.collectionVariables.set(\"gameEmailA\", `gamea${tag}@example.test`);",
+                  "pm.collectionVariables.set(\"gameSchoolB\", `2095-${tag}`);",
+                  "pm.collectionVariables.set(\"gameEmailB\", `gameb${tag}@example.test`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"school_id\": \"{{gameSchoolA}}\",\n  \"full_name\": \"Game Player A\",\n  \"email\": \"{{gameEmailA}}\",\n  \"password\": \"GamePass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Setup - Log in player A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set(\"gamePlayerAToken\", pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"school_id\": \"{{gameSchoolA}}\",\n  \"password\": \"GamePass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Setup - Register player B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"school_id\": \"{{gameSchoolB}}\",\n  \"full_name\": \"Game Player B\",\n  \"email\": \"{{gameEmailB}}\",\n  \"password\": \"GamePass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Setup - Log in player B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set(\"gamePlayerBToken\", pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"school_id\": \"{{gameSchoolB}}\",\n  \"password\": \"GamePass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Game - Duration out of range is refused",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"duration_seconds\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Game - Host creates a 20-second game",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Game is waiting and lasts 20 seconds\", function () { const j = pm.response.json(); pm.expect(j.status).to.eql(\"WAITING\"); pm.expect(j.duration_seconds).to.eql(20); });",
+                  "pm.collectionVariables.set(\"gameCode\", pm.response.json().code);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"duration_seconds\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Game - Cannot start with no players",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is NOT_ENOUGH_PLAYERS\", function () { pm.expect(pm.response.json().error.code).to.eql(\"NOT_ENOUGH_PLAYERS\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ACTIVE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Game - A cannot ask to FINISH the game",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"FINISHED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Game - Player A joins",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nickname\": \"Scholar A\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Game - Player B joins",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nickname\": \"Scholar B\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Game - Cannot start without questions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is QUESTIONS_INCOMPLETE\", function () { pm.expect(pm.response.json().error.code).to.eql(\"QUESTIONS_INCOMPLETE\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ACTIVE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Game - Bulk add 17 questions (one transaction)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"17 questions were created\", function () { pm.expect(pm.response.json().data.length).to.eql(17); });",
+                  "const social = [];",
+                  "pm.response.json().data.forEach(function (question) {",
+                  "    if (question.location_id === 5) { social.push(question.id); }",
+                  "    else { pm.collectionVariables.set(\"q_loc_\" + question.location_id, question.id); }",
+                  "});",
+                  "social.forEach(function (id, i) { pm.collectionVariables.set(\"socialQ\" + (i + 1), id); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questions\": [\n    {\n      \"location_id\": 1,\n      \"question_text\": \"Demo question 1 for location 1\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 2,\n      \"question_text\": \"Demo question 1 for location 2\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 3,\n      \"question_text\": \"Demo question 1 for location 3\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 4,\n      \"question_text\": \"Demo question 1 for location 4\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 6,\n      \"question_text\": \"Demo question 1 for location 6\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 7,\n      \"question_text\": \"Demo question 1 for location 7\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 8,\n      \"question_text\": \"Demo question 1 for location 8\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 1 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 2 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 3 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 4 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 5 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 6 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 7 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 8 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 9 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    },\n    {\n      \"location_id\": 5,\n      \"question_text\": \"Demo question 10 for location 5\",\n      \"choice_a\": \"Wrong A\",\n      \"choice_b\": \"Right answer\",\n      \"choice_c\": \"Wrong C\",\n      \"choice_d\": \"Wrong D\",\n      \"correct_choice\": \"B\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/questions/bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "questions",
+                "bulk"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Game - The Social Hall cannot get an 11th question",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is SOCIAL_HALL_FULL\", function () { pm.expect(pm.response.json().error.code).to.eql(\"SOCIAL_HALL_FULL\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": 5,\n  \"question_text\": \"Demo question 11 for location 5\",\n  \"choice_a\": \"Wrong A\",\n  \"choice_b\": \"Right answer\",\n  \"choice_c\": \"Wrong C\",\n  \"choice_d\": \"Wrong D\",\n  \"correct_choice\": \"B\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Game - Host starts the tournament",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Game is active with a timer\", function () { const j = pm.response.json(); pm.expect(j.status).to.eql(\"ACTIVE\"); pm.expect(j.ends_at).to.be.a(\"string\"); });",
+                  "pm.collectionVariables.set(\"gameEndsAt\", pm.response.json().ends_at);",
+                  "pm.collectionVariables.set(\"gameStartedAt\", pm.response.json().started_at);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ACTIVE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Game - Host cannot start it twice",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is INVALID_STATUS_CHANGE\", function () { pm.expect(pm.response.json().error.code).to.eql(\"INVALID_STATUS_CHANGE\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ACTIVE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Game - A new player cannot join a started game",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is SESSION_NOT_JOINABLE\", function () { pm.expect(pm.response.json().error.code).to.eql(\"SESSION_NOT_JOINABLE\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nickname\": \"Latecomer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Run - Player A starts a run",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"5 Energy, 0 points\", function () { const r = pm.response.json().run; pm.expect(r.energy).to.eql(5); pm.expect(r.accumulated_points).to.eql(0); pm.expect(r.status).to.eql(\"ACTIVE\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/runs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "runs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Run - Starting again returns the same run",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/runs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "runs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Run - Player B starts a run",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/runs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "runs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Board - Live leaderboard while the game runs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Both players are tied at rank 1\", function () {",
+                  "    const players = pm.response.json().players;",
+                  "",
+                  "    pm.expect(players.length).to.eql(2);",
+                  "    pm.expect(players[0].rank).to.eql(1);",
+                  "    pm.expect(players[1].rank).to.eql(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/leaderboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "leaderboard"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Board - Results are not ready while the game runs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log(\"RUNNING RESULTS REQUEST:\", pm.request.url.toString());",
+                  "console.log(\"RESPONSE BODY:\", pm.response.text());",
+                  "",
+                  "pm.test(\"Status is 409 Conflict\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "",
+                  "pm.test(\"Error code is RESULTS_NOT_READY\", function () {",
+                  "    const json = pm.response.json();",
+                  "",
+                  "    pm.expect(json).to.have.property(\"error\");",
+                  "    pm.expect(json.error.code).to.eql(\"RESULTS_NOT_READY\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "results"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Board - limit=0 is refused",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/leaderboard?limit=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "leaderboard"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Run - A host cannot start a run (no seat)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 403\", function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/runs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "runs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Run - Answer before choosing a location",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is NOT_AT_A_LOCATION\", function () { pm.expect(pm.response.json().error.code).to.eql(\"NOT_AT_A_LOCATION\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{q_loc_3}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Run - Questions before choosing a location",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is NOT_AT_LOCATION\", function () { pm.expect(pm.response.json().error.code).to.eql(\"NOT_AT_LOCATION\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/locations/3/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "locations",
+                "3",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Run - Choice index out of range",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{q_loc_3}}\",\n  \"choice_index\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Moves to The Clinic",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Visit 1 with 1 question\", function () { const v = pm.response.json().visit; pm.expect(v.visit_number).to.eql(1); pm.expect(v.question_count).to.eql(1); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/locations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "locations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Reads the Clinic question (no answer leaked)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"1 question, 4 choices, no correct_choice\", function () { const j = pm.response.json(); pm.expect(j.remaining).to.eql(1); pm.expect(j.questions[0].choices.length).to.eql(4); pm.expect(JSON.stringify(j)).to.not.include(\"correct\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/locations/3/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "locations",
+                "3",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Answers the Clinic correctly: perfect, +1 Energy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Correct, 20 points, Energy 6, reward claimed\", function () { const j = pm.response.json(); pm.expect(j.correct).to.eql(true); pm.expect(j.points_awarded).to.eql(20); pm.expect(j.run.energy).to.eql(6); pm.expect(j.visit.perfect).to.eql(true); pm.expect(j.reward.energy_awarded).to.eql(1); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{q_loc_3}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Cannot answer again after the visit is complete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is NOT_AT_A_LOCATION\", function () { pm.expect(pm.response.json().error.code).to.eql(\"NOT_AT_A_LOCATION\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{q_loc_3}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Cannot move to a location that is not connected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is NOT_CONNECTED\", function () { pm.expect(pm.response.json().error.code).to.eql(\"NOT_CONNECTED\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": 7\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/locations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "locations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Moves to The Social Hall",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"10 questions here\", function () { pm.expect(pm.response.json().visit.question_count).to.eql(10); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/locations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "locations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Reads the Social Hall questions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"10 questions remain\", function () { pm.expect(pm.response.json().remaining).to.eql(10); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/locations/5/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "locations",
+                "5",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Social Hall question 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Correct, not complete yet\", function () { const j = pm.response.json(); pm.expect(j.correct).to.eql(true); pm.expect(j.visit.completed).to.eql(false); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{socialQ1}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Same question twice in one visit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is ALREADY_ANSWERED\", function () { pm.expect(pm.response.json().error.code).to.eql(\"ALREADY_ANSWERED\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{socialQ1}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Cannot leave with questions unanswered",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is VISIT_NOT_FINISHED\", function () { pm.expect(pm.response.json().error.code).to.eql(\"VISIT_NOT_FINISHED\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/locations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "locations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Where am I? (mid-visit)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"1 of 10 answered\", function () { const v = pm.response.json().visit; pm.expect(v.answered).to.eql(1); pm.expect(v.total).to.eql(10); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/runs/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "runs",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Social Hall question 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Correct, 20 points\", function () { const j = pm.response.json(); pm.expect(j.correct).to.eql(true); pm.expect(j.points_awarded).to.eql(20); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{socialQ2}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Social Hall question 3",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Correct, 20 points\", function () { const j = pm.response.json(); pm.expect(j.correct).to.eql(true); pm.expect(j.points_awarded).to.eql(20); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{socialQ3}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Social Hall question 4",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Correct, 20 points\", function () { const j = pm.response.json(); pm.expect(j.correct).to.eql(true); pm.expect(j.points_awarded).to.eql(20); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{socialQ4}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Social Hall question 5",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Correct, 20 points\", function () { const j = pm.response.json(); pm.expect(j.correct).to.eql(true); pm.expect(j.points_awarded).to.eql(20); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{socialQ5}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Social Hall question 6",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Correct, 20 points\", function () { const j = pm.response.json(); pm.expect(j.correct).to.eql(true); pm.expect(j.points_awarded).to.eql(20); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{socialQ6}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Social Hall question 7",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Correct, 20 points\", function () { const j = pm.response.json(); pm.expect(j.correct).to.eql(true); pm.expect(j.points_awarded).to.eql(20); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{socialQ7}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Social Hall question 8",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Correct, 20 points\", function () { const j = pm.response.json(); pm.expect(j.correct).to.eql(true); pm.expect(j.points_awarded).to.eql(20); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{socialQ8}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Social Hall question 9",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Correct, 20 points\", function () { const j = pm.response.json(); pm.expect(j.correct).to.eql(true); pm.expect(j.points_awarded).to.eql(20); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{socialQ9}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - Social Hall question 10: perfect, 2.5x",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"320 points on the last answer, total 520, Energy 6, perfect\", function () { const j = pm.response.json(); pm.expect(j.points_awarded).to.eql(320); pm.expect(j.run.accumulated_points).to.eql(520); pm.expect(j.run.energy).to.eql(6); pm.expect(j.visit.completed).to.eql(true); pm.expect(j.visit.perfect).to.eql(true); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{socialQ10}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A - A visited location stays locked",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is LOCATION_LOCKED\", function () { pm.expect(pm.response.json().error.code).to.eql(\"LOCATION_LOCKED\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/locations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "locations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - Moves to the Admin Building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/locations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "locations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - Admin Building: correct answer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Correct, 20 points, no reward here\", function () { const j = pm.response.json(); pm.expect(j.points_awarded).to.eql(20); pm.expect(j.run.energy).to.eql(5); pm.expect(j.reward).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{q_loc_1}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - Moves to Manggahan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/locations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "locations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - Manggahan: wrong answer costs 1 Energy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Wrong, 0 points, Energy 4, no reward\", function () { const j = pm.response.json(); pm.expect(j.correct).to.eql(false); pm.expect(j.points_awarded).to.eql(0); pm.expect(j.run.energy).to.eql(4); pm.expect(j.reward).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{q_loc_2}}\",\n  \"choice_index\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - Moves to the BME Building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": 7\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/locations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "locations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - the BME Building: wrong answer costs 1 Energy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Wrong, 0 points, Energy 3, no reward\", function () { const j = pm.response.json(); pm.expect(j.correct).to.eql(false); pm.expect(j.points_awarded).to.eql(0); pm.expect(j.run.energy).to.eql(3); pm.expect(j.reward).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{q_loc_7}}\",\n  \"choice_index\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - Moves to the CICT Building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/locations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "locations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - the CICT Building: wrong answer costs 1 Energy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Wrong, 0 points, Energy 2, no reward\", function () { const j = pm.response.json(); pm.expect(j.correct).to.eql(false); pm.expect(j.points_awarded).to.eql(0); pm.expect(j.run.energy).to.eql(2); pm.expect(j.reward).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{q_loc_8}}\",\n  \"choice_index\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - Moves to the ICT Building",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/locations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "locations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - the ICT Building: wrong answer costs 1 Energy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Wrong, 0 points, Energy 1, no reward\", function () { const j = pm.response.json(); pm.expect(j.correct).to.eql(false); pm.expect(j.points_awarded).to.eql(0); pm.expect(j.run.energy).to.eql(1); pm.expect(j.reward).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{q_loc_6}}\",\n  \"choice_index\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - Moves to the Clinic",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/locations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "locations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - The Clinic: last Energy lost, eliminated",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Eliminated at 0 Energy, points kept, no multiplier\", function () { const r = pm.response.json().run; pm.expect(r.status).to.eql(\"ELIMINATED\"); pm.expect(r.energy).to.eql(0); pm.expect(r.accumulated_points).to.eql(20); pm.expect(r.final_score).to.eql(20); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{q_loc_3}}\",\n  \"choice_index\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - Eliminated players cannot move",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is PLAYER_ELIMINATED\", function () { pm.expect(pm.response.json().error.code).to.eql(\"PLAYER_ELIMINATED\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/locations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "locations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - Eliminated players cannot answer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is PLAYER_ELIMINATED\", function () { pm.expect(pm.response.json().error.code).to.eql(\"PLAYER_ELIMINATED\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{q_loc_4}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - Where am I? (eliminated)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Run is ELIMINATED\", function () { pm.expect(pm.response.json().run.status).to.eql(\"ELIMINATED\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/runs/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "runs",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Timer - A answers after the timer ended",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Wait until the shared timer has run out, then this first request closes the game.",
+                  "const ends = new Date(pm.collectionVariables.get(\"gameEndsAt\")).getTime();",
+                  "const wait = Math.max(0, ends - Date.now()) + 1500;",
+                  "setTimeout(function () {}, wait);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is SESSION_ENDED\", function () { pm.expect(pm.response.json().error.code).to.eql(\"SESSION_ENDED\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{q_loc_4}}\",\n  \"choice_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/answers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Timer - The game is FINISHED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Status is FINISHED\", function () { pm.expect(pm.response.json().status).to.eql(\"FINISHED\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Timer - Nobody can join a finished game",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Error code is SESSION_ENDED\", function () { pm.expect(pm.response.json().error.code).to.eql(\"SESSION_ENDED\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nickname\": \"Too Late\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Final - Leaderboard with final scores",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"A: 520 x 1.6 = 832, B eliminated with 20\", function () { const p = pm.response.json().players; pm.expect(p[0].rank).to.eql(1); pm.expect(p[0].status).to.eql(\"FINISHED\"); pm.expect(p[0].score).to.eql(832); pm.expect(p[1].status).to.eql(\"ELIMINATED\"); pm.expect(p[1].score).to.eql(20); pm.expect(p[1].rank).to.eql(2); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/leaderboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "leaderboard"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Final - Leaderboard limit=1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"One player\", function () { pm.expect(pm.response.json().players.length).to.eql(1); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/leaderboard?limit=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "leaderboard"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Final - Tournament results",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Scholar A wins\", function () { const j = pm.response.json(); pm.expect(j.status).to.eql(\"FINISHED\"); pm.expect(j.winners.length).to.eql(1); pm.expect(j.winners[0].nickname).to.eql(\"Scholar A\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gamePlayerAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/{{gameCode}}/results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "{{gameCode}}",
+                "results"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Final - The Hub reads this game",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"The game is listed with both players completed\", function () { const game = pm.response.json().results.find(function (g) { return g.session_code === pm.collectionVariables.get(\"gameCode\"); }); pm.expect(game, \"game in /results\").to.exist; pm.expect(game.players.length).to.eql(2); pm.expect(game.players.every(function (p) { return p.completed; })).to.eql(true); pm.expect(game.podium[0].nickname).to.eql(\"Scholar A\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hub-Key",
+                "value": "{{hubKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/results?since={{gameStartedAt}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "results"
+              ],
+              "query": [
+                {
+                  "key": "since",
+                  "value": "{{gameStartedAt}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [
@@ -2761,6 +7259,118 @@
     },
     {
       "key": "registeredUserId",
+      "value": ""
+    },
+    {
+      "key": "questionBankCode",
+      "value": ""
+    },
+    {
+      "key": "questionBankQuestionId",
+      "value": ""
+    },
+    {
+      "key": "gameSchoolA",
+      "value": ""
+    },
+    {
+      "key": "gameEmailA",
+      "value": ""
+    },
+    {
+      "key": "gameSchoolB",
+      "value": ""
+    },
+    {
+      "key": "gameEmailB",
+      "value": ""
+    },
+    {
+      "key": "gamePlayerAToken",
+      "value": ""
+    },
+    {
+      "key": "gamePlayerBToken",
+      "value": ""
+    },
+    {
+      "key": "gameCode",
+      "value": ""
+    },
+    {
+      "key": "q_loc_1",
+      "value": ""
+    },
+    {
+      "key": "q_loc_2",
+      "value": ""
+    },
+    {
+      "key": "q_loc_3",
+      "value": ""
+    },
+    {
+      "key": "q_loc_4",
+      "value": ""
+    },
+    {
+      "key": "q_loc_6",
+      "value": ""
+    },
+    {
+      "key": "q_loc_7",
+      "value": ""
+    },
+    {
+      "key": "q_loc_8",
+      "value": ""
+    },
+    {
+      "key": "socialQ1",
+      "value": ""
+    },
+    {
+      "key": "socialQ2",
+      "value": ""
+    },
+    {
+      "key": "socialQ3",
+      "value": ""
+    },
+    {
+      "key": "socialQ4",
+      "value": ""
+    },
+    {
+      "key": "socialQ5",
+      "value": ""
+    },
+    {
+      "key": "socialQ6",
+      "value": ""
+    },
+    {
+      "key": "socialQ7",
+      "value": ""
+    },
+    {
+      "key": "socialQ8",
+      "value": ""
+    },
+    {
+      "key": "socialQ9",
+      "value": ""
+    },
+    {
+      "key": "socialQ10",
+      "value": ""
+    },
+    {
+      "key": "gameEndsAt",
+      "value": ""
+    },
+    {
+      "key": "gameStartedAt",
       "value": ""
     }
   ]
