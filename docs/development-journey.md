@@ -1,4 +1,4 @@
-# Development journey: [your game title] API
+# Development journey: Scholar's Run API
 
 Student: Paul Harren Raquid · Section: 3-1 · Group: 3
 
