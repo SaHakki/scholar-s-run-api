@@ -1,100 +1,155 @@
-# Week 15 kit: starter OpenAPI document. The Hub Contract and account endpoints are written for you.
-# Replace every CHANGE_ME, then add one entry under paths for EVERY endpoint of your game
-# (the check needs at least 15 operations, each with a summary and its responses).
 openapi: 3.0.3
 info:
-  title: CHANGE_ME Your Game API
+  title: Scholar's Run API
   version: 1.0.0
-  description: >
-    CHANGE_ME: one paragraph about your game. Implements Hub Contract v1.3. Every error answers { "error": { "code",
-    "message" } }.
+  description: 'Scholar''s Run is a timed, campus-based quiz survival and strategy game for the Library Game Hub.
+    Players start with 5 Energy, move between connected campus locations, answer every question where they stand,
+    and compete for the highest final score before one shared 12-minute timer runs out.
 
 
-    Log in with POST /auth/login, then click Authorize and paste the token.
+    Implements Hub Contract v1.3. Every error answers `{ "error": { "code", "message" } }`.
+
+
+    Log in with POST /auth/login, then click **Authorize** and paste the token. The server decides time, correctness,
+    points and Energy: a client only ever sends which question and which choice.
+
+
+    Free hosting notes: the service sleeps after 15 minutes without requests and takes about a minute to wake, and
+    uploaded pictures disappear when it restarts.'
   contact:
-    name: CHANGE_ME your name (your GitHub username)
+    name: Paul Harren G. Raquid (SaHakki)
 servers:
-  - url: /api/v1
-    description: This server
+- url: /api/v1
+  description: This server
 tags:
-  - name: Hub Contract
-    description: The endpoints every game provides to the Library Game Hub
-  - name: Accounts
+- name: Hub Contract
+  description: The endpoints every game provides to the Library Game Hub
+- name: Accounts
+  description: Register, log in, and the admin routes
+- name: Sessions
+  description: Creating and starting a game
+- name: Players
+  description: Joining a game; a seat belongs to an account
+- name: Questions
+  description: The host question bank of one game
+- name: Gameplay
+  description: Runs, moves and answers
+- name: Results
+  description: Leaderboard and final results
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
       bearerFormat: JWT
-      description: The token from POST /auth/login
+      description: The token from POST /auth/login. It lasts one hour.
     hubKey:
       type: apiKey
       in: header
       name: X-Hub-Key
-      description: The key the Library Game Hub sends
+      description: The key the Library Game Hub sends. Results are never public.
+  parameters:
+    SessionCode:
+      name: code
+      in: path
+      required: true
+      description: The six-digit join code of a game. It never starts with 0.
+      schema:
+        type: string
+        pattern: ^[1-9][0-9]{5}$
+        example: '472916'
+    QuestionId:
+      name: questionId
+      in: path
+      required: true
+      description: The id of a question in this game.
+      schema:
+        type: integer
+        minimum: 1
+        example: 12
+    LocationId:
+      name: locationId
+      in: path
+      required: true
+      description: 'A campus location: 1 Admin Building, 2 Manggahan, 3 The Clinic, 4 The Library, 5 The Social
+        Hall, 6 ICT Building, 7 BME Building, 8 CICT Building.'
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 8
+        example: 3
+    Page:
+      name: page
+      in: query
+      description: Page number, starting at 1.
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    Limit:
+      name: limit
+      in: query
+      description: Rows per page.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 50
+        default: 10
   responses:
     BadRequest:
-      description: The request is malformed (a field, the URL or the JSON itself)
+      description: 'The request is malformed: a field, the URL or the JSON itself'
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/Error"
+            $ref: '#/components/schemas/Error'
           example:
             error:
               code: VALIDATION_FAILED
-              message: title must be 3 to 150 characters long
-              details:
-                - field: title
-                  message: title must be 3 to 150 characters long
+              message: nickname must be 2 to 50 characters long
     Unauthorized:
       description: No login, or the token is not valid
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/Error"
+            $ref: '#/components/schemas/Error'
           example:
             error:
               code: AUTH_REQUIRED
-              message: "Log in first: send the header Authorization: Bearer <token>."
+              message: 'Log in first: send the header Authorization: Bearer <token>.'
     Forbidden:
       description: Logged in, but not allowed to do this
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/Error"
+            $ref: '#/components/schemas/Error'
           example:
             error:
               code: FORBIDDEN
-              message: This question set belongs to another host.
+              message: This game belongs to another host.
     NotFound:
       description: That thing does not exist
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/Error"
-    Conflict:
-      description: Well formed and allowed, but it clashes with the current state
-      content:
-        application/json:
-          schema:
-            $ref: "#/components/schemas/Error"
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: SESSION_NOT_FOUND
+              message: No game has the code 123456.
   schemas:
     Error:
       type: object
-      required:
-        - error
       properties:
         error:
           type: object
-          required:
-            - code
-            - message
           properties:
             code:
               type: string
               example: VALIDATION_FAILED
+              description: For programs to check
             message:
               type: string
+              description: For people to read
             details:
               type: array
               items:
@@ -104,27 +159,36 @@ components:
                     type: string
                   message:
                     type: string
+          required:
+          - code
+          - message
+      required:
+      - error
     User:
       type: object
       properties:
         user_id:
           type: integer
-          example: 1
+          example: 2
         school_id:
           type: string
-          example: 2099-0001
+          example: 2099-1002
         full_name:
           type: string
-          example: Maria Ong
+          example: Jamie Santos
         email:
           type: string
           format: email
+          example: jamie.santos@example.test
         role:
           type: string
           enum:
-            - PLAYER
-            - HOST
-            - ADMIN
+          - PLAYER
+          - HOST
+          - ADMIN
+        created_at: &id002
+          type: string
+          format: date-time
     Meta:
       type: object
       properties:
@@ -136,88 +200,433 @@ components:
           example: 10
         total:
           type: integer
-          example: 23
+          example: 17
         pages:
           type: integer
+          example: 2
+    Session:
+      type: object
+      properties:
+        code:
+          type: string
+          example: '472916'
+        status:
+          type: string
+          enum:
+          - WAITING
+          - ACTIVE
+          - FINISHED
+          description: WAITING until the host starts it; FINISHED when the shared timer runs out
+        duration_seconds:
+          type: integer
+          example: 720
+        started_at: &id001
+          type: string
+          format: date-time
+          nullable: true
+        ends_at: *id001
+        created_at: *id002
+    SessionWithQuestions:
+      allOf:
+      - $ref: '#/components/schemas/Session'
+      - type: object
+        properties:
+          questions:
+            type: array
+            items:
+              $ref: '#/components/schemas/Question'
+    Seat:
+      type: object
+      properties:
+        seat_id:
+          type: integer
+          example: 4
+        nickname:
+          type: string
+          example: Pao
+        joined_at: *id002
+    JoinResult:
+      type: object
+      properties:
+        seat_id:
+          type: integer
+          example: 4
+        nickname:
+          type: string
+          example: Pao
+        rejoined:
+          type: boolean
+          description: true when this account already had a seat in the game
+        session:
+          type: object
+          properties:
+            code:
+              type: string
+              example: '472916'
+            status:
+              type: string
+            started_at: *id001
+            ends_at: *id001
+    QuestionInput:
+      type: object
+      properties:
+        location_id:
+          type: integer
+          minimum: 1
+          maximum: 8
+          example: 6
+        question_text:
+          type: string
+          minLength: 5
+          maxLength: 500
+          example: Which component executes program instructions?
+        choice_a:
+          type: string
+          minLength: 1
+          maxLength: 200
+          example: Monitor
+        choice_b:
+          type: string
+          minLength: 1
+          maxLength: 200
+          example: CPU
+        choice_c:
+          type: string
+          minLength: 1
+          maxLength: 200
+          example: Keyboard
+        choice_d:
+          type: string
+          minLength: 1
+          maxLength: 200
+          example: Printer
+        correct_choice:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - D
+          example: B
+      required:
+      - location_id
+      - question_text
+      - choice_a
+      - choice_b
+      - choice_c
+      - choice_d
+      - correct_choice
+    Question:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 12
+        session_id:
+          type: integer
           example: 3
+        location_id:
+          type: integer
+          example: 6
+        question_text:
+          type: string
+        choice_a:
+          type: string
+        choice_b:
+          type: string
+        choice_c:
+          type: string
+        choice_d:
+          type: string
+        correct_choice:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - D
+        picture:
+          type: string
+          nullable: true
+          example: /uploads/pictures/question-12-0b9c6e1e.png
+      description: What a HOST sees. Players never receive correct_choice.
+    PlayerQuestion:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 12
+        question_text:
+          type: string
+        choices:
+          type: array
+          minItems: 4
+          maxItems: 4
+          items:
+            type: string
+          description: 'In order: index 0 is A, 1 is B, 2 is C, 3 is D'
+        picture:
+          type: string
+          nullable: true
+      description: What a player sees. There is no correct answer here.
+    Run:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - ACTIVE
+          - ELIMINATED
+          - FINISHED
+        energy:
+          type: integer
+          example: 5
+        accumulated_points:
+          type: integer
+          example: 0
+        final_score:
+          type: number
+          nullable: true
+          description: Set when the run ends
+        started_at: *id001
+        ended_at: *id001
+    CurrentVisit:
+      type: object
+      properties:
+        visit_number:
+          type: integer
+          example: 1
+        location_id:
+          type: integer
+          example: 3
+        location:
+          type: string
+          example: The Clinic
+        answered:
+          type: integer
+          example: 0
+        total:
+          type: integer
+          example: 1
+      nullable: true
+    VisitState:
+      type: object
+      properties:
+        visit_number:
+          type: integer
+        location_id:
+          type: integer
+        answered:
+          type: integer
+        total:
+          type: integer
+        completed: &id003
+          type: boolean
+        perfect: *id003
+    AnswerResult:
+      type: object
+      properties:
+        correct: *id003
+        points_awarded:
+          type: integer
+          example: 20
+          description: Includes the Social Hall bonus on a perfect 10 of 10
+        energy_delta:
+          type: integer
+          example: 0
+        run:
+          $ref: '#/components/schemas/Run'
+        visit:
+          $ref: '#/components/schemas/VisitState'
+        reward:
+          nullable: true
+          type: object
+          properties:
+            location:
+              type: string
+              example: The Clinic
+            energy_awarded:
+              type: integer
+              example: 1
+    LeaderboardRow:
+      type: object
+      properties:
+        rank:
+          type: integer
+          example: 1
+          description: 'Equal score and accuracy share a rank: 1, 2, 2, 4'
+        nickname:
+          type: string
+          example: Scholar A
+        status:
+          type: string
+          enum:
+          - ACTIVE
+          - ELIMINATED
+          - FINISHED
+        score:
+          type: number
+          example: 832
+        accumulated_points:
+          type: integer
+          example: 520
+        energy:
+          type: integer
+          example: 6
+        correct_answers:
+          type: integer
+          example: 11
+        total_answers:
+          type: integer
+          example: 11
+        accuracy:
+          type: number
+          example: 1
+    HubGame:
+      type: object
+      properties:
+        session_code:
+          type: string
+          example: '418263'
+        started_at: *id001
+        ended_at: *id002
+        players:
+          type: array
+          items:
+            type: object
+            properties:
+              school_id:
+                type: string
+              nickname:
+                type: string
+              score:
+                type: integer
+              completed: *id003
+              rank:
+                type: integer
+                nullable: true
+        podium:
+          type: array
+          items:
+            type: object
+            properties:
+              rank:
+                type: integer
+              school_id:
+                type: string
+              nickname:
+                type: string
+              score:
+                type: integer
 paths:
   /health:
     get:
       tags:
-        - Hub Contract
+      - Hub Contract
       summary: Is the API up, and can it reach the database?
       responses:
-        "200":
+        '200':
           description: Up
           content:
             application/json:
               example:
                 status: ok
-                service: aklat-arena-api
-                version: 1.4.0
+                service: scholar-s-run-api
+                version: 1.0.0
                 database: up
                 uptime_seconds: 42
-                timestamp: 2026-11-25T02:00:00.000Z
-        "503":
-          description: The database cannot be reached
+                timestamp: '2026-12-08T02:00:00.000Z'
+        '503':
+          description: The API runs but cannot reach the database
+          content:
+            application/json:
+              example:
+                status: degraded
+                database: down
   /game-info:
     get:
       tags:
-        - Hub Contract
-      summary: What the Hub shows about this game
+      - Hub Contract
+      summary: What the Library Game Hub shows about this game
       responses:
-        "200":
+        '200':
           description: The game card
           content:
             application/json:
               example:
-                slug: your-game-slug
-                name: Your Game
-                team: Your group (3-1)
-                developer: your-github-username
-                description: One sentence.
+                slug: scholar-s-run-api
+                name: Scholar's Run
+                team: 3c (3-1)
+                developer: SaHakki
+                description: A timed, campus-based quiz survival and strategy game.
                 min_players: 2
-                max_players: 60
+                max_players: 12
                 version: 1.0.0
   /results:
     get:
       tags:
-        - Hub Contract
-      summary: Finished games, every player, and the podium (rule 7)
+      - Hub Contract
+      summary: Finished games, every player, and the podium (Hub Contract rule 7)
+      description: Only for the Library Game Hub. A player is **completed** when they started a run in a tournament
+        that reached FINISHED, whether they survived or were eliminated. Ranks are by score only; equal scores share
+        a rank.
       security:
-        - hubKey: []
+      - hubKey: []
       parameters:
-        - name: since
-          in: query
-          description: Only games that ended after this date and time
-          schema:
-            type: string
-            format: date-time
+      - name: since
+        in: query
+        description: Only games that ended after this moment
+        schema: *id002
       responses:
-        "200":
-          description: The finished games
-          oldest first: null
-        "400":
-          $ref: "#/components/responses/BadRequest"
-        "401":
+        '200':
+          description: The finished games, oldest first
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  game:
+                    type: string
+                  developer:
+                    type: string
+                  generated_at: *id002
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/HubGame'
+        '400':
+          description: since is not a valid date and time
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INVALID_SINCE
+                  message: since must be an ISO date and time.
+        '401':
           description: The X-Hub-Key header is missing or wrong
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: HUB_KEY_REQUIRED
+                  message: Results are never public.
   /auth/register:
     post:
       tags:
-        - Accounts
+      - Accounts
       summary: Create a PLAYER account
-      description: A role in the body is ignored. Admins promote hosts with PATCH /users/{id}/role.
+      description: 'A role in the body is ignored: a new account is always a PLAYER. An admin promotes hosts with
+        PATCH /users/{id}/role.'
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required:
-                - school_id
-                - full_name
-                - email
-                - password
               properties:
                 school_id:
                   type: string
@@ -231,15 +640,20 @@ paths:
                 email:
                   type: string
                   format: email
-                  example: nina@aklatarena.test
+                  example: nina.cruz@example.test
                 password:
                   type: string
                   minLength: 8
                   maxLength: 72
                   description: At least one letter and one number
                   example: Libro-2026
+              required:
+              - school_id
+              - full_name
+              - email
+              - password
       responses:
-        "201":
+        '201':
           description: Created
           content:
             application/json:
@@ -247,15 +661,23 @@ paths:
                 type: object
                 properties:
                   user:
-                    $ref: "#/components/schemas/User"
-        "400":
-          $ref: "#/components/responses/BadRequest"
-        "409":
+                    $ref: '#/components/schemas/User'
+        '400': &id004
+          $ref: '#/components/responses/BadRequest'
+        '409':
           description: SCHOOL_ID_TAKEN or EMAIL_TAKEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: SCHOOL_ID_TAKEN
+                  message: An account with that school ID already exists.
   /auth/login:
     post:
       tags:
-        - Accounts
+      - Accounts
       summary: School ID and password in, a token out
       requestBody:
         required: true
@@ -263,45 +685,55 @@ paths:
           application/json:
             schema:
               type: object
-              required:
-                - school_id
-                - password
               properties:
                 school_id:
                   type: string
-                  example: 2099-0001
+                  example: 2099-1001
                 password:
                   type: string
-                  example: Aklat-Demo-2026
+                  example: your-password
+              required:
+              - school_id
+              - password
       responses:
-        "200":
+        '200':
           description: Logged in
           content:
             application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  token_type:
+                    type: string
+                    example: Bearer
+                  expires_in:
+                    type: integer
+                    example: 3600
+                    description: Seconds
+                  user:
+                    $ref: '#/components/schemas/User'
+        '400': *id004
+        '401':
+          description: INVALID_CREDENTIALS. An unknown school ID and a wrong password give the same answer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
               example:
-                token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIn0.sig
-                token_type: Bearer
-                expires_in: 1h
-                user:
-                  user_id: 1
-                  school_id: 2099-0001
-                  full_name: Maria Ong
-                  email: maria.ong@aklatarena.test
-                  role: HOST
-        "400":
-          $ref: "#/components/responses/BadRequest"
-        "401":
-          description: INVALID_CREDENTIALS
-          the same answer for an unknown school ID and a wrong password: null
+                error:
+                  code: INVALID_CREDENTIALS
+                  message: The school ID or the password is wrong.
   /auth/me:
     get:
       tags:
-        - Accounts
+      - Accounts
       summary: The account of the token
-      security:
-        - bearerAuth: []
+      security: &id005
+      - bearerAuth: []
       responses:
-        "200":
+        '200':
           description: The account
           content:
             application/json:
@@ -309,6 +741,914 @@ paths:
                 type: object
                 properties:
                   user:
-                    $ref: "#/components/schemas/User"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
+                    $ref: '#/components/schemas/User'
+        '401': &id006
+          $ref: '#/components/responses/Unauthorized'
+  /users:
+    get:
+      tags:
+      - Accounts
+      summary: List every account (ADMIN only)
+      security: *id005
+      responses:
+        '200':
+          description: The accounts, without any password data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+        '401': *id006
+        '403': &id007
+          $ref: '#/components/responses/Forbidden'
+  /users/{id}/role:
+    patch:
+      tags:
+      - Accounts
+      summary: Change an account's role (ADMIN only)
+      security: *id005
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role:
+                  type: string
+                  enum:
+                  - PLAYER
+                  - HOST
+                  - ADMIN
+              required:
+              - role
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+        '400': *id004
+        '401': *id006
+        '403': *id007
+        '404':
+          description: USER_NOT_FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: USER_NOT_FOUND
+                  message: No account has the id 99.
+        '409':
+          description: 'CANNOT_CHANGE_OWN_ROLE: an admin cannot change their own role'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: CANNOT_CHANGE_OWN_ROLE
+                  message: An admin cannot change their own role.
+  /sessions:
+    post:
+      tags:
+      - Sessions
+      summary: Create a game (HOST only)
+      security: *id005
+      description: 'The server makes the six-digit join code. The body is optional: without it the game lasts 12
+        minutes (720 seconds). Shorter games exist so that a whole tournament can be tested in seconds.'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                duration_seconds:
+                  type: integer
+                  minimum: 5
+                  maximum: 720
+                  default: 720
+                  example: 720
+      responses:
+        '201':
+          description: Created, waiting for players
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400': *id004
+        '401': *id006
+        '403': *id007
+  /sessions/{code}:
+    get:
+      tags:
+      - Sessions
+      summary: Read one game
+      security: *id005
+      description: With ?include=questions the game comes with its questions, correct answers included, so only
+        the host who owns it may ask.
+      parameters:
+      - &id008
+        $ref: '#/components/parameters/SessionCode'
+      - name: include
+        in: query
+        description: Add the game questions (owner host only)
+        schema:
+          type: string
+          enum:
+          - questions
+      responses:
+        '200':
+          description: The game
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/Session'
+                - $ref: '#/components/schemas/SessionWithQuestions'
+        '400': *id004
+        '401': *id006
+        '403':
+          description: include=questions by someone who is not the owner host
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: FORBIDDEN
+                  message: Only the host of this game may include its questions.
+        '404': &id009
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags:
+      - Sessions
+      summary: Start the tournament (owner host only)
+      security: *id005
+      description: 'The only status a client can ask for is ACTIVE. The game ends by itself when its timer runs
+        out: the first request after the end closes it.'
+      parameters:
+      - *id008
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum:
+                  - ACTIVE
+                  example: ACTIVE
+              required:
+              - status
+      responses:
+        '200':
+          description: Started; started_at and ends_at are set
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400': *id004
+        '401': *id006
+        '403': *id007
+        '404': *id009
+        '409':
+          description: NOT_ENOUGH_PLAYERS (fewer than 2), QUESTIONS_INCOMPLETE (a location has no question, or the
+            Social Hall does not have exactly 10) or INVALID_STATUS_CHANGE (not waiting)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: NOT_ENOUGH_PLAYERS
+                  message: At least 2 players must join before the game can start.
+  /sessions/{code}/players:
+    post:
+      tags:
+      - Players
+      summary: Join a game, or rejoin it
+      security: *id005
+      description: A seat belongs to the **account**. The first join answers 201. Joining again answers 200 with
+        the same seat, whatever nickname is sent, even after the game has started.
+      parameters:
+      - *id008
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nickname:
+                  type: string
+                  minLength: 2
+                  maxLength: 50
+                  example: Pao
+              required:
+              - nickname
+      responses:
+        '200':
+          description: 'Rejoined: the same seat'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JoinResult'
+        '201':
+          description: 'Joined: a new seat'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JoinResult'
+        '400': *id004
+        '401': *id006
+        '404': *id009
+        '409':
+          description: NICKNAME_TAKEN, SESSION_NOT_JOINABLE (already started), SESSION_ENDED, ALREADY_IN_ACTIVE_GAME
+            (this account is playing another game) or SESSION_FULL (12 players)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: NICKNAME_TAKEN
+                  message: That nickname is already used in this game.
+    get:
+      tags:
+      - Players
+      summary: Who has joined a game
+      security: *id005
+      parameters:
+      - *id008
+      responses:
+        '200':
+          description: Nicknames only, never school IDs or emails
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Seat'
+        '400': *id004
+        '401': *id006
+        '404': *id009
+  /sessions/{code}/questions:
+    get:
+      tags:
+      - Questions
+      summary: List a game's questions (owner host only)
+      security: *id005
+      parameters:
+      - *id008
+      - $ref: '#/components/parameters/Page'
+      - $ref: '#/components/parameters/Limit'
+      - name: sort
+        in: query
+        description: Only these columns are allowed
+        schema:
+          type: string
+          enum:
+          - question_id
+          - location_id
+          - question_text
+          default: question_id
+      - name: order
+        in: query
+        schema:
+          type: string
+          enum:
+          - asc
+          - desc
+          default: asc
+      - name: q
+        in: query
+        description: Words in the question text
+        schema:
+          type: string
+          maxLength: 100
+      - name: location_id
+        in: query
+        description: Only the questions of one location
+        schema:
+          type: integer
+          minimum: 1
+      responses:
+        '200':
+          description: One page of questions. An empty list is still 200
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Question'
+                  meta:
+                    $ref: '#/components/schemas/Meta'
+        '400': *id004
+        '401': *id006
+        '403': *id007
+        '404': &id010
+          description: SESSION_NOT_FOUND, LOCATION_NOT_FOUND or QUESTION_NOT_FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: LOCATION_NOT_FOUND
+                  message: No campus location has the id 9999.
+    post:
+      tags:
+      - Questions
+      summary: Add one question (owner host only)
+      security: *id005
+      parameters:
+      - *id008
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuestionInput'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Question'
+        '400': *id004
+        '401': *id006
+        '403': *id007
+        '404': *id010
+        '409': &id011
+          description: SESSION_NOT_EDITABLE (questions change only while the game is waiting) or SOCIAL_HALL_FULL
+            (the Social Hall has exactly 10 questions)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: SESSION_NOT_EDITABLE
+                  message: Questions can only be changed while the game is waiting for players.
+  /sessions/{code}/questions/bulk:
+    post:
+      tags:
+      - Questions
+      summary: Add many questions in one transaction (owner host only)
+      security: *id005
+      description: 'All or nothing: if one question is refused, none is saved.'
+      parameters:
+      - *id008
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                questions:
+                  type: array
+                  minItems: 1
+                  maxItems: 40
+                  items:
+                    $ref: '#/components/schemas/QuestionInput'
+              required:
+              - questions
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Question'
+        '400': *id004
+        '401': *id006
+        '403': *id007
+        '404': *id010
+        '409': *id011
+  /sessions/{code}/questions/{questionId}:
+    get:
+      tags:
+      - Questions
+      summary: Read one question (owner host only)
+      security: *id005
+      parameters:
+      - *id008
+      - $ref: '#/components/parameters/QuestionId'
+      responses:
+        '200':
+          description: The question
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Question'
+        '400': *id004
+        '401': *id006
+        '403': *id007
+        '404': *id010
+    put:
+      tags:
+      - Questions
+      summary: Replace a question (owner host only)
+      security: *id005
+      description: PUT replaces the whole question, so every field is required.
+      parameters:
+      - *id008
+      - $ref: '#/components/parameters/QuestionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuestionInput'
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Question'
+        '400': *id004
+        '401': *id006
+        '403': *id007
+        '404': *id010
+        '409': *id011
+    delete:
+      tags:
+      - Questions
+      summary: Delete a question (owner host only)
+      security: *id005
+      parameters:
+      - *id008
+      - $ref: '#/components/parameters/QuestionId'
+      responses:
+        '204':
+          description: Deleted
+        '400': *id004
+        '401': *id006
+        '403': *id007
+        '404': *id010
+        '409': *id011
+  /sessions/{code}/questions/{questionId}/cover:
+    put:
+      tags:
+      - Questions
+      summary: Upload a picture for a question (owner host only)
+      security: *id005
+      description: One PNG or JPEG of at most 1 MB, sent as multipart/form-data in the field **picture**. The server
+        chooses the file name. On the free hosting plan pictures disappear when the server restarts.
+      parameters:
+      - *id008
+      - $ref: '#/components/parameters/QuestionId'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                picture:
+                  type: string
+                  format: binary
+              required:
+              - picture
+      responses:
+        '200':
+          description: The question, with its picture URL
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Question'
+        '400':
+          description: INVALID_FILE_TYPE (not a PNG or JPEG), PICTURE_REQUIRED or INVALID_UPLOAD
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INVALID_FILE_TYPE
+                  message: picture must be a PNG or JPEG image
+        '401': *id006
+        '403': *id007
+        '404': *id010
+        '409': *id011
+        '413':
+          description: 'FILE_TOO_LARGE: the picture is over 1 MB'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: FILE_TOO_LARGE
+                  message: picture must be at most 1 MB
+  /sessions/{code}/runs:
+    post:
+      tags:
+      - Gameplay
+      summary: Start your run
+      security: *id005
+      description: A player needs a seat in the game and an ACTIVE tournament. A run starts with 5 Energy and 0
+        points. Asking again returns the same run.
+      parameters:
+      - *id008
+      responses:
+        '200':
+          description: The run the player already had
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  run:
+                    $ref: '#/components/schemas/Run'
+        '201':
+          description: A new run
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  run:
+                    $ref: '#/components/schemas/Run'
+        '400': *id004
+        '401': *id006
+        '403':
+          description: You are not seated in this game
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: FORBIDDEN
+                  message: You are not seated in this game.
+        '404': *id009
+        '409':
+          description: SESSION_NOT_ACTIVE (not started yet) or SESSION_ENDED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: SESSION_NOT_ACTIVE
+                  message: The tournament has not started yet.
+  /sessions/{code}/runs/me:
+    get:
+      tags:
+      - Gameplay
+      summary: Where am I? Your run and your current visit
+      security: *id005
+      parameters:
+      - *id008
+      responses:
+        '200':
+          description: Your run, and the visit you are in (null between visits)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  run:
+                    $ref: '#/components/schemas/Run'
+                  visit:
+                    $ref: '#/components/schemas/CurrentVisit'
+        '400': *id004
+        '401': *id006
+        '403':
+          description: You are not seated in this game
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: FORBIDDEN
+                  message: You are not seated in this game
+        '404': *id009
+        '409':
+          description: RUN_NOT_STARTED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: RUN_NOT_STARTED
+                  message: Start your run first.
+  /sessions/{code}/locations:
+    post:
+      tags:
+      - Gameplay
+      summary: Move to a campus location
+      security: *id005
+      description: Starts a visit. The first move can go anywhere; after that only to a connected location. A visit
+        ends only when every question there is answered. A visited location stays locked until all eight have been
+        visited once.
+      parameters:
+      - *id008
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                location_id:
+                  type: integer
+                  minimum: 1
+                  maximum: 8
+                  example: 3
+              required:
+              - location_id
+      responses:
+        '200':
+          description: You are there
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  visit:
+                    type: object
+                    properties:
+                      visit_number:
+                        type: integer
+                      location_id:
+                        type: integer
+                      location:
+                        type: string
+                      question_count:
+                        type: integer
+        '400': *id004
+        '401': *id006
+        '403':
+          description: You are not seated in this game
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: FORBIDDEN
+                  message: You are not seated in this game
+        '404':
+          description: SESSION_NOT_FOUND or LOCATION_NOT_FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: LOCATION_NOT_FOUND
+                  message: No campus location has the id 99.
+        '409':
+          description: VISIT_NOT_FINISHED, NOT_CONNECTED, LOCATION_LOCKED, RUN_NOT_STARTED, PLAYER_ELIMINATED, NO_QUESTIONS_HERE,
+            SESSION_NOT_ACTIVE or SESSION_ENDED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: VISIT_NOT_FINISHED
+                  message: Answer every question at your current location before you move.
+  /sessions/{code}/locations/{locationId}/questions:
+    get:
+      tags:
+      - Gameplay
+      summary: The questions you still have to answer here
+      security: *id005
+      description: Only the location you stand in, only what is still unanswered, and never the correct choice.
+      parameters:
+      - *id008
+      - $ref: '#/components/parameters/LocationId'
+      responses:
+        '200':
+          description: The unanswered questions of this visit
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  visit_number:
+                    type: integer
+                  location_id:
+                    type: integer
+                  total:
+                    type: integer
+                  remaining:
+                    type: integer
+                  questions:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PlayerQuestion'
+        '400': *id004
+        '401': *id006
+        '403':
+          description: You are not seated in this game
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: FORBIDDEN
+                  message: You are not seated in this game
+        '404': *id009
+        '409':
+          description: NOT_AT_LOCATION, RUN_NOT_STARTED, PLAYER_ELIMINATED, SESSION_NOT_ACTIVE or SESSION_ENDED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: NOT_AT_LOCATION
+                  message: You are not at that location. Move there first.
+  /sessions/{code}/answers:
+    post:
+      tags:
+      - Gameplay
+      summary: Answer a question
+      security: *id005
+      description: 'Send only the question and the choice. The server decides whether it is correct, the points
+        and the Energy: a correct answer is worth 20 points, a wrong one costs 1 Energy, and 0 Energy eliminates
+        you. A perfect visit gives its location reward, and a perfect Social Hall turns 200 points into 500. The
+        right answer is never revealed.'
+      parameters:
+      - *id008
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                question_id:
+                  type: integer
+                  minimum: 1
+                  example: 12
+                choice_index:
+                  type: integer
+                  minimum: 0
+                  maximum: 3
+                  description: 0 is A, 1 is B, 2 is C, 3 is D
+                  example: 1
+              required:
+              - question_id
+              - choice_index
+      responses:
+        '201':
+          description: The answer was recorded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnswerResult'
+        '400': *id004
+        '401': *id006
+        '403':
+          description: You are not seated in this game
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: FORBIDDEN
+                  message: You are not seated in this game
+        '404':
+          description: SESSION_NOT_FOUND or QUESTION_NOT_FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: QUESTION_NOT_FOUND
+                  message: This game has no question with the id 999.
+        '409':
+          description: NOT_AT_A_LOCATION, QUESTION_NOT_HERE, ALREADY_ANSWERED, RUN_NOT_STARTED, PLAYER_ELIMINATED,
+            SESSION_NOT_ACTIVE or SESSION_ENDED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: ALREADY_ANSWERED
+                  message: You already answered this question during this visit.
+  /sessions/{code}/leaderboard:
+    get:
+      tags:
+      - Results
+      summary: The leaderboard of a game
+      security: *id005
+      description: 'Current standings while the game runs, final standings once it has ended. Everyone who started
+        a run is ranked, eliminated players included. Order: score, then answer accuracy; players equal on both
+        share a rank.'
+      parameters:
+      - *id008
+      - name: limit
+        in: query
+        description: How many players to show
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 12
+          default: 10
+      responses:
+        '200':
+          description: The ranked players
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  status:
+                    type: string
+                    enum:
+                    - WAITING
+                    - ACTIVE
+                    - FINISHED
+                  players:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/LeaderboardRow'
+        '400': *id004
+        '401': *id006
+        '404': *id009
+  /sessions/{code}/results:
+    get:
+      tags:
+      - Results
+      summary: The final results of a finished tournament
+      security: *id005
+      parameters:
+      - *id008
+      responses:
+        '200':
+          description: The winners and every ranked player
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  status:
+                    type: string
+                    example: FINISHED
+                  started_at: *id002
+                  ended_at: *id002
+                  winners:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/LeaderboardRow'
+                  players:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/LeaderboardRow'
+        '400': *id004
+        '401': *id006
+        '404':
+          description: SESSION_NOT_FOUND, or RESULTS_NOT_READY while the tournament has not finished
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: RESULTS_NOT_READY
+                  message: The tournament has not finished yet.
