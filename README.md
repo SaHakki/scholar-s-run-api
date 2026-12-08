@@ -1,5 +1,11 @@
 # Scholar's Run API
 
+[![Check](https://github.com/SaHakki/scholar-s-run-api/actions/workflows/check.yml/badge.svg)](https://github.com/SaHakki/scholar-s-run-api/actions/workflows/check.yml)
+
+Live API: https://scholars-run-api-raquid.onrender.com/api/v1
+
+[API Documentation (Swagger UI)](https://scholars-run-api-raquid.onrender.com/api/v1/docs/)
+
 Backend API for **Scholar's Run**, a tournament game for the SorSU Bulan Campus library.  
 CS 313 Software Engineering 1, A.Y. 2026-2027.
 
@@ -142,3 +148,24 @@ npm run test:coverage
 The test setup automatically creates the test database if needed, rebuilds its schema, runs all migrations, and loads the seed data before the tests execute.
 
 Coverage reports are generated in the `coverage/` directory. The terminal displays the statement, branch, function, and line coverage summaries.
+
+## Deploying to Render
+
+The API is deployed on Render using the repository's `render.yaml` Blueprint configuration.
+
+1. Connect the GitHub repository to Render.
+2. Create the PostgreSQL database and web service using the Blueprint.
+3. Configure the required environment variables in Render:
+   - `DATABASE_URL`
+   - `DB_SSL`
+   - `JWT_SECRET`
+   - `HUB_API_KEY`
+   - `ADMIN_SCHOOL_ID`
+   - `ADMIN_PASSWORD`
+   - `CORS_ORIGINS`
+4. Deploy the `main` branch.
+5. Check the live API health endpoint:
+
+   `https://scholars-run-api-raquid.onrender.com/api/v1/health`
+
+The free Render web service may sleep after inactivity. Its first request after sleeping may take approximately one minute to respond.
