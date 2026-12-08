@@ -1,5 +1,17 @@
 # Scholar's Run API
 
+## SE1 Portfolio
+
+The complete SE1 documentation describes the implemented system, its architecture, database, API, gameplay, and deployment.
+
+- [Technical Specification](docs/technical-spec.md)
+- [Data Dictionary](docs/data-dictionary.md)
+- [API Reference](docs/api-reference.md)
+- [User Guide](docs/user-guide.md)
+- [SE2 Handoff](docs/se2-handoff.md)
+- [Development Journey](docs/development-journey.md)
+- [System Diagrams](docs/diagrams/)
+
 [![Check](https://github.com/SaHakki/scholar-s-run-api/actions/workflows/check.yml/badge.svg)](https://github.com/SaHakki/scholar-s-run-api/actions/workflows/check.yml)
 
 Live API: https://scholars-run-api-raquid.onrender.com/api/v1
@@ -54,7 +66,7 @@ npm run dev
 | DB_PASSWORD | (your own) | Database password. Never commit this. |
 | HUB_API_KEY | dev-hub-key | Key the Library Game Hub sends to read results. The library gives the real one at deployment. |
 
-## Endpoints (Hub Contract v1.2)
+## Endpoints (Hub Contract v1.3)
 
 Base URL: `http://localhost:3001/api/v1`
 
