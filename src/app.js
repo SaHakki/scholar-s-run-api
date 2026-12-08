@@ -7,11 +7,20 @@ const notFound = require('./middlewares/not-found');
 const errorHandler = require('./middlewares/error-handler');
 const cors = require('cors');
 const path = require('path');
+const helmet = require('helmet');
 
 const app = express();
 
+app.set('trust proxy', 1);
+
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+}));
+
 app.use(cors({
-  origin: env.corsOrigins,
+  origin: (origin, done) => {
+    done(null, !origin || env.corsOrigins.includes(origin));
+  },
 }));
 
 // Middleware runs in this order for every request.

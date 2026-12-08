@@ -1,20 +1,42 @@
 // Database settings for BOTH the running API and sequelize-cli.
-// Values come from .env - nothing secret is written in this file.
+// Supports local PostgreSQL and hosted databases through DATABASE_URL.
+
 const env = require('./env');
 
 const settings = {
-  username: env.db.user,
-  password: env.db.password,
-  database: env.db.name,
-  host: env.db.host,
-  port: env.db.port,
   dialect: 'postgres',
   logging: false,
-  // Track seeders in a table, the same way migrations are tracked,
-  // so running "db:seed:all" twice does not insert the data twice.
+
+  // Track seeders so running them twice won't duplicate data.
   seederStorage: 'sequelize',
-  pool: { max: 10, min: 0, idle: 10000 },
+
+  pool: {
+    max: 10,
+    min: 0,
+    idle: 10000,
+  },
 };
+
+// Use the hosted connection string when DATABASE_URL is available.
+if (env.db.url) {
+  settings.use_env_variable = 'DATABASE_URL';
+} else {
+  settings.username = env.db.user;
+  settings.password = env.db.password;
+  settings.database = env.db.name;
+  settings.host = env.db.host;
+  settings.port = env.db.port;
+}
+
+// Enable SSL only when explicitly requested.
+if (env.db.ssl) {
+  settings.dialectOptions = {
+    ssl: {
+      require: true,
+      rejectUnauthorized: false,
+    },
+  };
+}
 
 module.exports = {
   development: settings,

@@ -4,12 +4,17 @@ const { Sequelize, DataTypes } = require('sequelize');
 const env = require('../config/env');
 const dbConfig = require('../config/database')[env.nodeEnv];
 
-const sequelize = new Sequelize(
-  dbConfig.database,
-  dbConfig.username,
-  dbConfig.password,
-  dbConfig
-);
+const sequelizeOptions = { ...dbConfig };
+delete sequelizeOptions.use_env_variable;
+
+const sequelize = env.db.url
+  ? new Sequelize(env.db.url, sequelizeOptions)
+  : new Sequelize(
+      dbConfig.database,
+      dbConfig.username,
+      dbConfig.password,
+      sequelizeOptions
+    );
 
 const User = require('./user')(sequelize, DataTypes);
 const Location = require('./location')(sequelize, DataTypes);

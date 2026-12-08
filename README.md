@@ -124,3 +124,21 @@ A player is considered completed if their run has a `FINISHED` status when the t
 | `npm run db:check` | Counts the rows in every table |
 | `npm run db:reset` | Empties the database, rebuilds every table and reloads the seed data |
 | `npm run check` | Runs the same automatic check that GitHub runs after every push |
+
+## Automated tests
+
+The project uses Jest for unit and HTTP integration tests, with Supertest for sending requests through the Express application.
+
+Before running the tests, make sure PostgreSQL is running and your `.env` file has the correct database connection settings. The test environment uses a separate database named `<DB_NAME>_test`, so the development database is not used.
+
+```bash
+# Run all unit and HTTP integration tests
+npm test
+
+# Run all tests and generate a coverage report
+npm run test:coverage
+```
+
+The test setup automatically creates the test database if needed, rebuilds its schema, runs all migrations, and loads the seed data before the tests execute.
+
+Coverage reports are generated in the `coverage/` directory. The terminal displays the statement, branch, function, and line coverage summaries.
